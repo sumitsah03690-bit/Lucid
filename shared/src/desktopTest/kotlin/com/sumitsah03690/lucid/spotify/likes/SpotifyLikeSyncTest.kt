@@ -184,7 +184,11 @@ private class App(
     val spotify = FakeSpotify()
     val youtube = FakeYouTube()
     val connection = FakeConnection()
-    val settings = Settings(stored).also { it.lucidSpotifyLikesPull = true }
+    val settings = Settings(stored).also {
+        it.lucidSpotifyLikesPull = true
+        it.lucidSpotifyLikesPush = true
+        it.ytmSync = true
+    }
     val songs get() = (local as FakeLocal).songs
     val background = CoroutineScope(Dispatchers.Default + Job())
     val store =
@@ -277,7 +281,9 @@ class SpotifyLikeSyncTest {
     fun bringingInSpotifyLikesIsOffUntilTheUserTurnsItOn() {
         val settings = Settings(MapSettings())
         assertFalse(settings.lucidSpotifyLikesPull)
-        assertTrue(settings.lucidSpotifyLikesPush)
+        assertFalse(settings.lucidSpotifyLikesPush)
+        assertFalse(settings.ytmSync)
+        assertTrue(settings.pauseListenHistory)
     }
 
     @Test
