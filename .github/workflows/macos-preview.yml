@@ -1,0 +1,83 @@
+name: Publish verified Mac preview
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: macOS tester run on main
+        type: string
+        required: true
+permissions:
+  actions: read
+  contents: write
+  packages: write
+concurrency: macos-preview
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      tag: ${{ steps.files.outputs.tag }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN: ${{ inputs.run }}
+    steps:
+      - name: Wait for both verified Mac builds
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" > run.json
+          jq -e --arg repo "$GITHUB_REPOSITORY" '.event=="workflow_dispatch" and .head_repository.full_name==$repo and .head_branch=="main" and .path==".github/workflows/tester-build.yml"' run.json
+          gh run watch "$RUN" -R "$GITHUB_REPOSITORY" --interval 45 --exit-status --compact
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/jobs" > jobs.json
+          for arch in arm64 x64; do
+            jq -e --arg name "macOS / $arch" '.jobs[] | select(.name==$name and .conclusion=="success") | [.steps[] | select(.conclusion=="success") | .name] | contains(["Verify macOS app bundle","Verify DMG integrity and native architectures","Smoke test macOS DMG","Upload macOS artifact"])' jobs.json
+          done
+      - name: Check images and publish both together
+        id: files
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha=$(jq -r .head_sha run.json)
+          v=$(gh api "repos/$GITHUB_REPOSITORY/contents/gradle.properties?ref=$sha" --jq .content | base64 -d | sed -n 's/^appVersion=//p')
+          [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="macos-preview-v$v"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          gh run download "$RUN" -R "$GITHUB_REPOSITORY" -p 'lucid-desktop-macos-*' -D artifacts
+          mkdir files
+          for arch in arm64 x64; do
+            name="lucid-desktop-macos-$arch-$v.dmg"
+            cp "artifacts/lucid-desktop-macos-$arch/$name" files/
+            test "$(tail -c 512 "files/$name" | head -c 4)" = koly
+          done
+          (cd files && sha256sum *.dmg > SHA256SUMS)
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$tag"
+          cat > notes.md <<NOTES
+          ## Download for macOS 15 or later
+
+          - [Apple silicon · M-series Macs]($url/lucid-desktop-macos-arm64-$v.dmg)
+          - [Intel Macs]($url/lucid-desktop-macos-x64-$v.dmg)
+
+          Choose Apple menu → About This Mac to check your chip. [SHA-256 checksums]($url/SHA256SUMS) · [Installation guide]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$sha/docs/install/macos.md)
+
+          This preview has no Apple Developer ID signature or notarization. macOS may block it. Both images passed integrity, architecture and launch checks in [GitHub Actions]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$RUN).
+
+          New profiles start with listening history paused and account sync off. Existing preferences may persist. Online features can share data with providers, including playlist edits, uploads and listening rooms. This build is not fetch-only.
+          NOTES
+          gh release create "$tag" files/* -R "$GITHUB_REPOSITORY" --target "$sha" --title "Lucid $v for macOS" --prerelease --draft --notes-file notes.md
+          gh release download "$tag" -R "$GITHUB_REPOSITORY" -D check
+          cmp files/SHA256SUMS check/SHA256SUMS
+          (cd check && sha256sum -c SHA256SUMS)
+          gh release edit "$tag" -R "$GITHUB_REPOSITORY" --draft=false --prerelease
+          gh release view "$tag" -R "$GITHUB_REPOSITORY" --json url,isDraft --jq 'select(.isDraft==false) | .url' | tee -a "$GITHUB_STEP_SUMMARY"
+  packages:
+    needs: publish
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/packages.yml
+    with:
+      tag: ${{ needs.publish.outputs.tag }}
