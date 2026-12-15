@@ -39,7 +39,7 @@ class LegacyMeldImportTest {
         }
 
     private suspend fun <T> File.meld(block: suspend (LucidDatabase) -> T): T {
-        val database = getLucidDatabaseBuilder(resolve("meld.db")).build()
+        val database = getLucidDatabaseBuilder(resolve("lucid.db")).build()
         try {
             return block(database)
         } finally {
@@ -118,9 +118,9 @@ class LegacyMeldImportTest {
     fun everyReleasedSchemaIsImportedWithItsLibraryAndMeldData() =
         withFiles { directory ->
             for (version in 33..41) {
-                val legacy = directory.legacy("meld-$version", "legacy-$version.db")
+                val legacy = directory.legacy("lucid-$version", "legacy-$version.db")
                 val before = legacy.sql { db -> libraryTables.associateWith(db::count) }
-                directory.resolve("meld.db").delete()
+                directory.resolve("lucid.db").delete()
 
                 val found = directory.prepare(legacy)
 
@@ -179,7 +179,7 @@ class LegacyMeldImportTest {
     fun upstreamRejectsAnOldMeldDatabaseThatWasNotPrepared() =
         withFiles { directory ->
             for (version in listOf(39, 40, 41)) {
-                assertFails { directory.convert(directory.legacy("meld-$version", "legacy-$version.db")) }
+                assertFails { directory.convert(directory.legacy("lucid-$version", "legacy-$version.db")) }
             }
         }
 
@@ -187,7 +187,7 @@ class LegacyMeldImportTest {
     fun preparingAgainAfterAnInterruptionChangesNothing() =
         withFiles { directory ->
             // The first run copied Meld's data and then died before the snapshot was stripped; onboarding starts over.
-            directory.prepare(directory.legacy("meld-41", "interrupted.db"))
+            directory.prepare(directory.legacy("lucid-41", "interrupted.db"))
             val remade =
                 directory.meld { meld ->
                     val matches = meld.spotifyMatchDao()
@@ -195,7 +195,7 @@ class LegacyMeldImportTest {
                     matches.saveManualOverride(checkNotNull(matches.get("manual")).copy(youtubeId = "s2", updatedAt = 999))
                     checkNotNull(matches.get("manual"))
                 }
-            val legacy = directory.legacy("meld-41")
+            val legacy = directory.legacy("lucid-41")
 
             assertEquals(1, directory.prepare(legacy)?.manualMatches)
             // A snapshot that is already stripped is not an old Meld database any more.
@@ -228,7 +228,7 @@ class LegacyMeldImportTest {
     @Test
     fun unknownDatabasesAreLeftForUpstreamToReject() =
         withFiles { directory ->
-            val newer = directory.legacy("meld-41", "newer.db")
+            val newer = directory.legacy("lucid-41", "newer.db")
             newer.sql { it.execSQL("PRAGMA user_version = 42") }
             val foreign = directory.resolve("foreign.db")
             foreign.sql { it.execSQL("CREATE TABLE spotify_match (spotifyId TEXT PRIMARY KEY, youtubeId TEXT)") }

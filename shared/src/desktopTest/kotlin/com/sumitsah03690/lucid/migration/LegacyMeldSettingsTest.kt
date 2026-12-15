@@ -46,17 +46,17 @@ class LegacyMeldSettingsTest {
 
         val settings = Settings(stored)
 
-        assertFalse(settings.meldSpotifyOnHome)
-        assertTrue(settings.meldSearchSpotify)
-        assertTrue(settings.meldHomeSpotifyOnly)
-        assertTrue(settings.meldSpotifyLikesPush)
+        assertFalse(settings.lucidSpotifyOnHome)
+        assertTrue(settings.lucidSearchSpotify)
+        assertTrue(settings.lucidHomeSpotifyOnly)
+        assertTrue(settings.lucidSpotifyLikesPush)
         assertEquals(
-            setOf("meldSpotifyOnHome", "meldHomeSpotifyOnly", "meldSearchSpotify", "meldSpotifyLikesPush", "spotifySpDc", "qobuzMatchOverrides", "enableQobuz"),
+            setOf("lucidSpotifyOnHome", "lucidHomeSpotifyOnly", "lucidSearchSpotify", "lucidSpotifyLikesPush", "spotifySpDc", "qobuzMatchOverrides", "enableQobuz"),
             stored.keys.filterTo(mutableSetOf()) { "potify" in it || "obuz" in it || it == "musicSource" || it == "hideYtmLikedSongs" },
         )
         // The only credential left is the cookie, which every platform keeps in its encrypted store and out of backups.
         assertContains(secureSettingsKeys, LEGACY_MELD_SPOTIFY_COOKIE_KEY)
-        assertEquals(FIRST, settings.meldLegacySpotifyCookie)
+        assertEquals(FIRST, settings.lucidLegacySpotifyCookie)
         assertTrue(settings.exportBackupSettings().entries.none { it.key == LEGACY_MELD_SPOTIFY_COOKIE_KEY || it.value == FIRST })
     }
 
@@ -67,19 +67,19 @@ class LegacyMeldSettingsTest {
 
             val settings = Settings(stored)
 
-            assertFalse(settings.meldSpotifyLikesPull)
+            assertFalse(settings.lucidSpotifyLikesPull)
             assertFalse(stored.hasKey(LucidSpotifyLikesPullKey))
-            assertEquals(syncLikes, settings.meldSpotifyLikesPush)
+            assertEquals(syncLikes, settings.lucidSpotifyLikesPush)
         }
     }
 
     @Test
     fun aChoiceMadeInTheNewAppIsNotOverwritten() {
         val stored = oldSettings()
-        stored.putBoolean("meldSpotifyOnHome", true)
+        stored.putBoolean("lucidSpotifyOnHome", true)
 
-        assertTrue(Settings(stored).meldSpotifyOnHome)
-        assertTrue(Settings(stored).meldSpotifyOnHome)
+        assertTrue(Settings(stored).lucidSpotifyOnHome)
+        assertTrue(Settings(stored).lucidSpotifyOnHome)
     }
 
     @Test
@@ -90,7 +90,7 @@ class LegacyMeldSettingsTest {
             )
 
         val entries = restored.entries.associate { it.key to it.value }
-        assertEquals(mapOf("meldSpotifyLikesPush" to "true", "meldSpotifyOnHome" to "false"), entries)
+        assertEquals(mapOf("lucidSpotifyLikesPush" to "true", "lucidSpotifyOnHome" to "false"), entries)
     }
 
     @Test
@@ -104,7 +104,7 @@ class LegacyMeldSettingsTest {
 
             assertEquals(TESTER, owner.state.value)
             assertContains(backend.session, FIRST)
-            assertEquals("", settings.meldLegacySpotifyCookie)
+            assertEquals("", settings.lucidLegacySpotifyCookie)
         }
 
     @Test
@@ -118,7 +118,7 @@ class LegacyMeldSettingsTest {
 
             assertEquals(Expired(null), owner.state.value)
             assertEquals("", backend.session)
-            assertEquals("", settings.meldLegacySpotifyCookie)
+            assertEquals("", settings.lucidLegacySpotifyCookie)
             assertEquals(Expired(null), backend.owner(this).state.value)
         }
 
@@ -132,13 +132,13 @@ class LegacyMeldSettingsTest {
             adoptLegacySpotifySession(owner, settings)
 
             assertEquals(Disconnected, owner.state.value)
-            assertEquals(FIRST, settings.meldLegacySpotifyCookie)
+            assertEquals(FIRST, settings.lucidLegacySpotifyCookie)
 
             backend.offline = false
             adoptLegacySpotifySession(owner, settings)
 
             assertEquals(TESTER, owner.state.value)
-            assertEquals("", settings.meldLegacySpotifyCookie)
+            assertEquals("", settings.lucidLegacySpotifyCookie)
         }
 
     @Test
@@ -154,6 +154,6 @@ class LegacyMeldSettingsTest {
 
             assertEquals(TESTER, owner.state.value)
             assertEquals(session, backend.session)
-            assertEquals("", settings.meldLegacySpotifyCookie)
+            assertEquals("", settings.lucidLegacySpotifyCookie)
         }
 }

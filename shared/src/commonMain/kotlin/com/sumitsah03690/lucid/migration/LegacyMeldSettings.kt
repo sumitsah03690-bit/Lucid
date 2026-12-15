@@ -22,8 +22,8 @@ const val LEGACY_MELD_SPOTIFY_COOKIE_KEY = "spotifySpDc"
 private val legacyToggles =
     mapOf(
         "useSpotifyHome" to LucidSpotifyOnHomeKey,
-        "spotifyHomeOnly" to "meldHomeSpotifyOnly",
-        "useSpotifySearch" to "meldSearchSpotify",
+        "spotifyHomeOnly" to "lucidHomeSpotifyOnly",
+        "useSpotifySearch" to "lucidSearchSpotify",
         "spotifySyncLikes" to LucidSpotifyLikesPushKey,
     )
 
@@ -83,6 +83,6 @@ suspend fun adoptLegacySpotifySession(
     owner: SpotifySessionOwner,
     settings: Settings,
 ) {
-    val cookie = settings.meldLegacySpotifyCookie
-    if (cookie.isNotBlank() && owner.adopt(cookie)) settings.meldLegacySpotifyCookie = ""
+    val cookie = settings.lucidLegacySpotifyCookie
+    if (cookie.isNotBlank() && owner.adopt(cookie)) settings.lucidLegacySpotifyCookie = ""
 }

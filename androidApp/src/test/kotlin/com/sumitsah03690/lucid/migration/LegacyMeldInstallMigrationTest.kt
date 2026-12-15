@@ -60,7 +60,7 @@ class LegacyMeldInstallMigrationTest {
             try {
                 songDatabase.parentFile?.mkdirs()
                 // The old app's exported schema 41, shared with the tests of the common code.
-                val schema = File("../shared/src/desktopTest/resources/meld/legacy/meld-41.sql").readLines()
+                val schema = File("../shared/src/desktopTest/resources/lucid/legacy/lucid-41.sql").readLines()
                 AndroidSQLiteDriver().open(songDatabase.path).use { db ->
                     schema.filter(String::isNotBlank).forEach(db::execSQL)
                     db.insert("song", "id" to "s1", "title" to "First", "liked" to 1, "localPath" to "content://media/1")
@@ -95,7 +95,7 @@ class LegacyMeldInstallMigrationTest {
                 stopKoin()
                 meld.close()
                 context.deleteDatabase("song.db")
-                context.deleteDatabase("meld.db")
+                context.deleteDatabase("lucid.db")
                 Settings.replaceSharedForTest(null)
             }
         }
