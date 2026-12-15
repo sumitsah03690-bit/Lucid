@@ -271,7 +271,7 @@ android {
         applicationId = "com.sumitsah03690.lucid"
         minSdk = 24
         targetSdk = 37
-        versionCode = 39
+        versionCode = 40
         versionName = appVersion
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

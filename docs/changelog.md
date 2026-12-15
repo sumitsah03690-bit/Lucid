@@ -1,5 +1,5 @@
----v1.0.1
-# Lucid 1.0.1
+---v1.0.2
+# Lucid 1.0.2
 
 - Lucid has its own code and package naming, heart play icon, mobile app IDs and release feeds.
 - Built on Meld, with MetroList 14.1.0 changes including Wrapped, desktop portable mode and iOS music video support.
