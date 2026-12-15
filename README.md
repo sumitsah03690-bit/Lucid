@@ -2,7 +2,7 @@
   <img src="fastlane/metadata/android/en-US/images/icon.png" width="144" alt="Lucid heart and play icon">
   <h1>Lucid</h1>
   <p>Your Spotify library with playback from YouTube Music.</p>
-  <p><a href="https://github.com/sumitsah03690-bit/Lucid/releases">Downloads</a> · <a href="docs/install/README.md">Installation</a> · <a href="#build-from-source">Build from source</a> · <a href="https://github.com/sumitsah03690-bit/Lucid/issues">Report a bug</a></p>
+  <p><a href="https://github.com/sumitsah03690-bit/Lucid/releases/tag/android-preview-v1.0.2">Downloads</a> · <a href="docs/install/README.md">Installation</a> · <a href="#build-from-source">Build from source</a> · <a href="https://github.com/sumitsah03690-bit/Lucid/issues">Report a bug</a></p>
 </div>
 
 Lucid puts your saved albums, followed artists, liked tracks and Spotify playlists next to your YouTube Music library. It matches Spotify tracks to YouTube Music for audio. A free Spotify account works for library access.
@@ -14,18 +14,9 @@ Lucid puts your saved albums, followed artists, liked tracks and Spotify playlis
 > [!WARNING]
 > This preview can send listening activity to YouTube Music and sync likes to Spotify when accounts are connected. It also supports manual crash log uploads. If you need read-only access, wait for a reviewed update. Keep Play Protect enabled.
 
-Check [GitHub Releases](https://github.com/sumitsah03690-bit/Lucid/releases) for updates. The other platforms below are build targets with installation guides. Their downloads are pending.
+**[Open Android release assets](https://github.com/sumitsah03690-bit/Lucid/releases/tag/android-preview-v1.0.2)** · [Download Lucid.apk](https://github.com/sumitsah03690-bit/Lucid/releases/download/android-preview-v1.0.2/Lucid.apk)
 
-| Platform | Package | Guide |
-| --- | --- | --- |
-| Android | [Download Lucid.apk](https://github.com/sumitsah03690-bit/Lucid/releases/download/android-preview-v1.0.2/Lucid.apk) | [Install on Android](docs/install/android.md) |
-| iPhone and iPad | IPA for signing and sideloading | [Install on iOS](docs/install/ios.md) |
-| Windows x64 | Installer or portable ZIP | [Install on Windows](docs/install/windows.md) |
-| Windows ARM64 | Portable ZIP | [Install on Windows](docs/install/windows.md) |
-| macOS | DMG for Apple silicon or Intel | [Install on macOS](docs/install/macos.md) |
-| Linux | AppImage for x64 or ARM64 | [Install on Linux](docs/install/linux.md) |
-
-The IPA needs device signing before it can open. Desktop packages can display OS warnings because they use the inherited unsigned packaging process. Use the checksum and the platform guide before installing.
+Windows, macOS, Linux and iOS downloads are pending. [All releases](https://github.com/sumitsah03690-bit/Lucid/releases)
 
 ## Features
 
