@@ -47,7 +47,7 @@ class SpotifyApi(
     private val saveSession: (String) -> Unit,
     loadHashes: () -> String? = { null },
     saveHashes: (String) -> Unit = {},
-    hashesUrl: String? = SpotifyHashRegistry.DEFAULT_URL,
+    hashesUrl: String? = null,
     private val clock: () -> Long = { Clock.System.now().toEpochMilliseconds() },
     private val logger: (String) -> Unit = {},
 ) : AutoCloseable {
