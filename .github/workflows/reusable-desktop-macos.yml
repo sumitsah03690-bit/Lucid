@@ -159,6 +159,8 @@ jobs:
           set -euo pipefail
           args=(
             :desktopApp:packageReleaseDmg
+            # Skip optional Finder styling that can leave CI disk images mounted.
+            -x :desktopApp:patchPackageReleaseDmgAppearance
             -Pmetrolist.debug=false
             -Pmetrolist.verifyPackaging=${{ inputs.run-verification }}
             --no-daemon
