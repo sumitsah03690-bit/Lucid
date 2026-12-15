@@ -3,6 +3,11 @@ name: Desktop macOS
 on:
   workflow_call:
     inputs:
+      alternate-macos:
+        description: Use the macOS 26 runner pool
+        required: false
+        type: boolean
+        default: false
       architectures:
         description: JSON array of macOS architectures to package
         required: false
@@ -68,7 +73,7 @@ on:
 jobs:
   package:
     name: ${{ matrix.arch }}
-    runs-on: ${{ matrix.arch == 'x64' && inputs.x64-use-intel-runner && 'macos-15-intel' || format('macos-15{0}', inputs.flex-scheduling && ';scheduling=flex' || '') }}
+    runs-on: ${{ matrix.arch == 'x64' && inputs.x64-use-intel-runner && 'macos-15-intel' || inputs.alternate-macos && 'macos-26' || format('macos-15{0}', inputs.flex-scheduling && ';scheduling=flex' || '') }}
     timeout-minutes: 35
     strategy:
       fail-fast: false
@@ -208,6 +213,8 @@ jobs:
           mount_dir="$(mktemp -d "$RUNNER_TEMP/lucid-dmg.XXXXXX")"
           trap 'status=$?; hdiutil detach "$mount_dir" -force || status=1; exit "$status"' EXIT
           hdiutil attach "${files[0]}" -mountpoint "$mount_dir" -readonly -nobrowse
+          cmp desktopApp/src/desktopMain/resources/logo.icns "$mount_dir/Lucid.app/Contents/Resources/Lucid.icns"
+          codesign --verify --strict "$mount_dir/Lucid.app"
           if [[ "$ARCH" == x64 ]]; then ARCH=x86_64; fi
           python3 .github/scripts/verify_macos_arch.py "$mount_dir/Lucid.app" "$ARCH"
 

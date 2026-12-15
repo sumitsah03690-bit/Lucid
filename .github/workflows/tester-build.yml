@@ -9,6 +9,10 @@ name: Tester build
 on:
   workflow_dispatch:
     inputs:
+      alternate-macos:
+        description: Use macOS 26 runners for the Mac build
+        type: boolean
+        default: false
       all-platforms:
         description: Also build the Linux AppImages, the macOS DMGs and the iOS IPA
         required: false
@@ -123,6 +127,7 @@ jobs:
     permissions:
       contents: read
     with:
+      alternate-macos: ${{ inputs.alternate-macos || false }}
       run-verification: true
       upload-artifact: true
       artifact-prefix: lucid-
