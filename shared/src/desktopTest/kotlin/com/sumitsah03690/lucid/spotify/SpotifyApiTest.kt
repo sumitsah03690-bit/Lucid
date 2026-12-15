@@ -162,7 +162,7 @@ private class FakeSpotify(
 
     private val http = HttpClient(engine)
 
-    fun api() = SpotifyApi(http, { session }, { session = it }, { hashes }, { hashes = it }, clock = clock, logger = { logs += it })
+    fun api() = SpotifyApi(http, { session }, { session = it }, { hashes }, { hashes = it }, hashesUrl = SpotifyHashRegistry.DEFAULT_URL, clock = clock, logger = { logs += it })
 }
 
 @OptIn(ExperimentalCoroutinesApi::class)
