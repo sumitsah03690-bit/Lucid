@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Meld
+Comment=Stream and manage your YouTube Music library
+Exec=com.meld.desktop %u
+Icon=com.meld.desktop
+Terminal=false
+Categories=AudioVideo;Player;Music;
+StartupWMClass=meld-music
+Keywords=music;player;youtube;streaming;
+MimeType=x-scheme-handler/metrolist;x-scheme-handler/meld-auth;

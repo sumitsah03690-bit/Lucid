@@ -1,0 +1,54 @@
+# Releasing
+
+Lucid has two workflows that build packages: [`tester-build.yml`](../.github/workflows/tester-build.yml), for the builds handed to testers, and [`release.yml`](../.github/workflows/release.yml), for a release. Both call the `reusable-*` packaging workflows, which are upstream's, adapted to GitHub's own runners and to Meld's names. Package names and download channels are in [installation](install/README.md#get-the-package).
+
+Change `appVersion` in `gradle.properties` and `versionCode` in `androidApp/build.gradle.kts` only with release authorization. `versionCode` must be above the one of the previous release, or Android refuses the update.
+
+## Tester builds
+
+A commit pushed to the working branch with `[build]` in its message builds the signed release APK and the Windows ZIP as workflow artifacts. `[build-all]`, or a manual run with **all-platforms**, adds the Linux AppImages, the macOS DMGs, the iOS IPA and a check of the Windows installer. Artifacts are kept for a few days and are not a release: nothing updates to them. One platform can be built alone, to spare the runners of the others while it is being fixed: the **only** choice of a manual run, or `[build-android]`, `[build-windows]`, `[build-linux]`, `[build-macos]` or `[build-ios]` in the commit message.
+
+Only the pipeline signs. A local build has no signing key, and an APK signed with another key does not install over a tester's copy.
+
+## Stable releases
+
+`release.yml` runs on a `vMAJOR.MINOR.PATCH` tag, which must equal `appVersion`. It builds every package and gathers them in a **draft** release. It never publishes: publishing is what makes the installed apps offer the update, and it is done by hand after the draft has been looked at.
+
+1. Run the [checks](checks.md) that apply and try the build on real devices before tagging.
+2. The Android job signs with Lucid’s keystore secrets, checks the APK with `apksigner` and stages it as `Lucid.apk`. Keep the original signing key for future Lucid updates.
+3. The release draft requires the Android APK, iOS IPA, Windows x64 installer and both portable ZIPs, and both architectures of the macOS DMG and Linux AppImage. The draft includes an AltStore source for the IPA.
+4. `SHA256SUMS` covers every attached file.
+5. A rerun refreshes a draft and refuses to touch a release that is already published.
+
+The Windows installer is bound to the release it is built in; see [distribution](distribution.md#windows-installer). The desktop app updates itself through it only from a published, stable release.
+
+### Apple packages
+
+GitHub's own macOS runners are smaller than the ones upstream builds on, and two things follow.
+
+- **iOS.** The optimizing link of the release Kotlin framework runs out of memory there, so the IPA is built with `unoptimized-framework: true`: the workflow sets the Gradle property `meld.ios.unoptimizedRelease`, and the release framework is linked without the optimization passes. It is the same app, slower in its Kotlin code. Asking for the debug framework instead does not work: the Gradle run that Xcode starts picks debug or release by the name of Xcode's configuration alone, and an archive is always Release. An IPA with the optimized framework has to be built on a Mac, with `scripts/build_ios.sh --ipa`.
+- **macOS.** Both architectures package on Apple Silicon; the x64 runtime tools run under Rosetta. The packages are unsigned and unnotarized. See [manual package verification](desktop.md#macos-package-verification).
+
+The IPA is unsigned as well; testers sign it with their own sideloading tool.
+
+## Release notes
+
+When `docs/changelog.md` has a `---vX.Y.Z` entry for the version, `.github/scripts/parse_changelog.sh` extracts it for the draft. Otherwise GitHub generates the notes from the commits, and they are edited in the draft before publishing. `docs/changelog.md` carries Lucid’s release notes and the inherited MetroList changelog.
+
+`fastlane/metadata/android/` is upstream's store metadata, kept for the day Meld is submitted to a store that reads it. Its per-version notes follow Metrolist's `versionCode`, not Meld's.
+
+## Crash reports and symbols
+
+Builds carry the Sentry DSN from the repository's secrets; without it the app sends nothing. Debug files go to the organisation and project named by the repository variables `SENTRY_ORG` and `SENTRY_PROJECT`, and only when a packaging workflow is called with `upload-sentry: true`, which neither workflow does today. Android release builds keep class and method names and optimize line numbers: restore them with the `Meld-mapping.txt` of the same build.
+
+## Spotify hashes
+
+[`spotify-hash-check.yml`](../.github/workflows/spotify-hash-check.yml) is not part of a release, and a release does not depend on it: once a day it reads the persisted-query hashes of Spotify's web player and publishes them on GitHub Pages as `spotify-gql-hashes-v2.json`, where the app looks when Spotify refuses a hash it was built with. A schedule runs only on the default branch.
+
+## Nightly prereleases
+
+Meld has none. The app's nightly update channel, which is upstream's, finds no `nightly` release in this repository and stays on stable releases.
+
+## Reuse verification
+
+Upstream's releases reuse the verification of an earlier CI run through a gate. Meld's do not: `ci.yml` runs Meld's own tests on every push, and the packaging jobs of a release run with `run-verification: false`, except the Windows installer, which is always tried against the packaged ZIP.

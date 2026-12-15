@@ -1,0 +1,254 @@
+name: Release
+
+# A tag vMAJOR.MINOR.PATCH builds every package and gathers them in a draft release.
+# The draft is never published from here: publishing is what makes the apps offer the update.
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Validate the release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Resolve release version
+        id: version
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          [[ "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || {
+            echo "Release tags must use vMAJOR.MINOR.PATCH" >&2
+            exit 1
+          }
+          declared_version="$(sed -n 's/^appVersion=//p' gradle.properties)"
+          test "$version" = "$declared_version" || {
+            echo "Release tag version $version does not match gradle.properties version $declared_version" >&2
+            exit 1
+          }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  android:
+    name: Android
+    needs: prepare
+    uses: ./.github/workflows/reusable-android-build.yml
+    permissions:
+      contents: read
+    with:
+      run-verification: false
+      variant: release
+      upload-artifact: true
+      artifact-name: release-android
+      require-signing: true
+      cache-read-only: true
+    secrets:
+      KEYSTORE_PATH: ${{ secrets.KEYSTORE_PATH || secrets.KEYSTORE }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+      LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
+      SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+
+  windows:
+    name: Windows x64 and ARM64
+    needs: prepare
+    uses: ./.github/workflows/reusable-desktop-windows.yml
+    permissions:
+      contents: read
+    with:
+      run-verification: false
+      upload-artifact: true
+      architectures: '["x64","arm64"]'
+      artifact-prefix: release-
+      cache-read-only: true
+    secrets:
+      LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+      LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
+      SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+
+  # The installer the desktop app updates itself with. Built from the ZIP of this release and tried against it;
+  # if it fails the release still has the ZIP, and the app opens the release page as it does for a portable copy.
+  windows-manager:
+    name: Windows installer
+    needs: windows
+    uses: ./.github/workflows/reusable-windows-manager.yml
+    permissions:
+      contents: read
+    with:
+      portable-artifact: release-desktop-windows
+      artifact-name: release-windows-manager
+
+  linux:
+    name: Linux
+    needs: prepare
+    uses: ./.github/workflows/reusable-desktop-linux.yml
+    permissions:
+      contents: read
+    with:
+      run-verification: false
+      upload-artifact: true
+      artifact-prefix: release-
+      cache-read-only: true
+    secrets:
+      LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+      LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
+      SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+
+  macos:
+    name: macOS
+    needs: prepare
+    uses: ./.github/workflows/reusable-desktop-macos.yml
+    permissions:
+      contents: read
+    with:
+      run-verification: false
+      upload-artifact: true
+      artifact-prefix: release-
+      cache-read-only: true
+    secrets:
+      LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+      LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
+      SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+
+  ios:
+    name: iOS
+    needs: prepare
+    uses: ./.github/workflows/reusable-ios-build.yml
+    permissions:
+      contents: read
+    with:
+      run-verification: false
+      build-ipa: true
+      # The release link of the Kotlin framework runs out of memory on GitHub's macOS runners.
+      unoptimized-framework: true
+      upload-artifact: true
+      artifact-name: release-ios
+      cache-read-only: true
+    secrets:
+      LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+      LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
+      SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+
+  publish:
+    name: Draft the release
+    needs:
+      - prepare
+      - android
+      - windows
+      - windows-manager
+      - linux
+      - macos
+      - ios
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Check out changelog
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts/parse_changelog.sh
+            docs/changelog.md
+            scripts/generate_altstore_source.py
+          sparse-checkout-cone-mode: false
+
+      - name: Download release artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: release-*
+          path: release-assets
+          merge-multiple: true
+
+      - name: Name and checksum release assets
+        shell: bash
+        env:
+          LINUX_RESULT: ${{ needs.linux.result }}
+          MACOS_RESULT: ${{ needs.macos.result }}
+          IOS_RESULT: ${{ needs.ios.result }}
+          APP_VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          set -euo pipefail
+          cd release-assets
+          packages=(
+            Meld.apk
+            Meld.ipa
+            Meld-Desktop-Windows.zip
+            Meld-Desktop-Windows-arm64.zip
+            "meld-installer-windows-x64-$APP_VERSION.exe"
+            "meld-desktop-macos-arm64-$APP_VERSION.dmg"
+            "meld-desktop-macos-x64-$APP_VERSION.dmg"
+            "meld-desktop-linux-arm64-$APP_VERSION.AppImage"
+            "meld-desktop-linux-x64-$APP_VERSION.AppImage"
+          )
+          for required in "${packages[@]}"; do
+            test -s "$required" || { echo "Missing release asset: $required" >&2; exit 1; }
+          done
+          mv Meld.apk Lucid.apk
+          mv Meld.ipa Lucid.ipa
+          python3 ../scripts/generate_altstore_source.py "$GITHUB_REPOSITORY" "$APP_VERSION" Lucid.ipa metrolist-altstore.json
+          packages[0]=Lucid.apk
+          packages[1]=Lucid.ipa
+          sha256sum -- "${packages[@]}" metrolist-altstore.json > SHA256SUMS
+          {
+            echo "## Release assets"
+            echo
+            ls -1 | sed 's/^/- /'
+            echo
+            echo "Linux: $LINUX_RESULT. macOS: $MACOS_RESULT. iOS: $IOS_RESULT."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Create or update the draft release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP_VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          set -euo pipefail
+          notes=()
+          if bash .github/scripts/parse_changelog.sh "$APP_VERSION" docs/changelog.md > "$RUNNER_TEMP/release-notes.md" 2>/dev/null; then
+            notes=(--notes-file "$RUNNER_TEMP/release-notes.md")
+          fi
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            is_draft="$(gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json isDraft --jq '.isDraft')"
+            test "$is_draft" = "true" || {
+              echo "Release $GITHUB_REF_NAME is already published; refusing to change a live release" >&2
+              exit 1
+            }
+            if [[ "${#notes[@]}" -gt 0 ]]; then
+              gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "Lucid $APP_VERSION" "${notes[@]}"
+            fi
+          else
+            if [[ "${#notes[@]}" -eq 0 ]]; then notes=(--generate-notes); fi
+            gh release create "$GITHUB_REF_NAME" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "Lucid $APP_VERSION" \
+              --verify-tag \
+              --draft \
+              "${notes[@]}"
+          fi
+          gh release upload "$GITHUB_REF_NAME" release-assets/* --repo "$GITHUB_REPOSITORY" --clobber

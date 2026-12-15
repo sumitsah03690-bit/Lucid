@@ -1,0 +1,59 @@
+# Maintainer: Meld contributors
+pkgname=meld-music-git
+pkgver=0.9.7
+pkgrel=1
+pkgdesc='YouTube Music desktop client'
+arch=('x86_64')
+url='https://github.com/FrancescoGrazioso/Meld'
+license=('GPL-3.0-only')
+depends=('alsa-lib' 'dbus' 'fontconfig' 'gtk3' 'hicolor-icon-theme' 'libglvnd' 'libsecret' 'libxi' 'libxrender' 'libxtst' 'webkit2gtk-4.1')
+makedepends=('git' 'jdk21-openjdk>=21.0.13.1' 'jdk25-temurin>=25.0.5.1')
+provides=('meld-music')
+conflicts=('meld-music')
+options=('!strip' '!debug')
+_project_dir="$startdir/.."
+if [[ -f "$_project_dir/settings.gradle.kts" && -x "$_project_dir/gradlew" ]]; then
+  source=('meld-music.desktop')
+  sha256sums=('8372ca19dcdc1147c47dedda766237b4b2df5cbaaef34034e469a98856291bfe')
+else
+  source=("meld-kmp::git+https://github.com/FrancescoGrazioso/Meld.git#branch=main"
+          'meld-music.desktop')
+  sha256sums=('SKIP'
+              '8372ca19dcdc1147c47dedda766237b4b2df5cbaaef34034e469a98856291bfe')
+fi
+
+_source_dir() {
+  if [[ -f "$_project_dir/settings.gradle.kts" && -x "$_project_dir/gradlew" ]]; then
+    printf '%s\n' "$_project_dir"
+  else
+    printf '%s\n' "$srcdir/meld-kmp"
+  fi
+}
+
+pkgver() {
+  cd "$(_source_dir)"
+  printf '%s.r%s.g%s' "$(sed -n 's/^appVersion=//p' gradle.properties)" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+prepare() {
+  if [[ ! -f "$_project_dir/settings.gradle.kts" || ! -x "$_project_dir/gradlew" ]]; then
+    cd "$(_source_dir)"
+    git submodule update --init --recursive
+  fi
+}
+
+build() {
+  cd "$(_source_dir)"
+  "${GRADLE:-./gradlew}" --no-daemon :desktopApp:createReleaseDistributable
+}
+
+package() {
+  cd "$(_source_dir)"
+  local appdir='desktopApp/build/compose/binaries/main-release/app/Meld'
+  install -d "$pkgdir/opt/meld-music" "$pkgdir/usr/bin" "$pkgdir/usr/share/applications" "$pkgdir/usr/share/icons/hicolor/512x512/apps"
+  cp -a "$appdir/." "$pkgdir/opt/meld-music/"
+  ln -s /opt/meld-music/bin/Meld "$pkgdir/usr/bin/meld-music"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 desktopApp/src/desktopMain/resources/logo.png "$pkgdir/usr/share/icons/hicolor/512x512/apps/meld-music.png"
+  install -Dm644 "$srcdir/meld-music.desktop" "$pkgdir/usr/share/applications/meld-music.desktop"
+}
