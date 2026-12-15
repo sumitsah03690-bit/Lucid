@@ -225,10 +225,23 @@ jobs:
           APP_VERSION: ${{ needs.prepare.outputs.version }}
         run: |
           set -euo pipefail
-          notes=()
-          if bash .github/scripts/parse_changelog.sh "$APP_VERSION" docs/changelog.md > "$RUNNER_TEMP/release-notes.md" 2>/dev/null; then
-            notes=(--notes-file "$RUNNER_TEMP/release-notes.md")
-          fi
+          base="https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME"
+          {
+            echo '## Download Lucid'
+            echo
+            echo "- Android · [Universal APK]($base/Lucid.apk)"
+            echo "- macOS · [Apple silicon]($base/lucid-desktop-macos-arm64-$APP_VERSION.dmg) · [Intel]($base/lucid-desktop-macos-x64-$APP_VERSION.dmg)"
+            echo "- Windows · [x64 installer]($base/lucid-installer-windows-x64-$APP_VERSION.exe) · [x64 ZIP]($base/Lucid-Desktop-Windows.zip) · [ARM64 ZIP]($base/Lucid-Desktop-Windows-arm64.zip)"
+            echo "- Linux · [x64 AppImage]($base/lucid-desktop-linux-x64-$APP_VERSION.AppImage) · [ARM64 AppImage]($base/lucid-desktop-linux-arm64-$APP_VERSION.AppImage)"
+            echo "- iPhone and iPad · [IPA]($base/Lucid.ipa) (requires signing)"
+            echo
+            echo "[Verify checksums]($base/SHA256SUMS) · [Installation guides](https://github.com/$GITHUB_REPOSITORY/tree/$GITHUB_REF_NAME/docs/install)"
+            echo
+            if bash .github/scripts/parse_changelog.sh "$APP_VERSION" docs/changelog.md > "$RUNNER_TEMP/changes.md"; then
+              cat "$RUNNER_TEMP/changes.md"
+            fi
+          } > "$RUNNER_TEMP/release-notes.md"
+          notes=(--notes-file "$RUNNER_TEMP/release-notes.md")
           if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             is_draft="$(gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json isDraft --jq '.isDraft')"
             test "$is_draft" = "true" || {
