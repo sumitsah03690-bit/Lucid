@@ -195,18 +195,21 @@ jobs:
           test -x "$app/Contents/MacOS/Lucid"
           lipo "$app/Contents/MacOS/Lucid" -verify_arch "$NATIVE_ARCH"
 
-      - name: Verify x64 DMG native architectures
-        if: matrix.arch == 'x64'
+      - name: Verify DMG integrity and native architectures
+        env:
+          ARCH: ${{ matrix.arch }}
         shell: bash
         run: |
           set -euo pipefail
           files=(desktopApp/build/compose/binaries/main-release/dmg/*.dmg)
           test "${#files[@]}" -eq 1
           test -f "${files[0]}"
-          mount_dir="$(mktemp -d "$RUNNER_TEMP/metrolist-x64.XXXXXX")"
+          hdiutil verify "${files[0]}"
+          mount_dir="$(mktemp -d "$RUNNER_TEMP/lucid-dmg.XXXXXX")"
           trap 'status=$?; hdiutil detach "$mount_dir" -force || status=1; exit "$status"' EXIT
           hdiutil attach "${files[0]}" -mountpoint "$mount_dir" -readonly -nobrowse
-          python3 .github/scripts/verify_macos_arch.py "$mount_dir/Lucid.app" x86_64
+          if [[ "$ARCH" == x64 ]]; then ARCH=x86_64; fi
+          python3 .github/scripts/verify_macos_arch.py "$mount_dir/Lucid.app" "$ARCH"
 
       - name: Upload desktop Sentry source context
         if: inputs.upload-sentry

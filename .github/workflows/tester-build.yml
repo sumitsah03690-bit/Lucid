@@ -123,7 +123,7 @@ jobs:
     permissions:
       contents: read
     with:
-      run-verification: false
+      run-verification: true
       upload-artifact: true
       artifact-prefix: lucid-
     secrets:

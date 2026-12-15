@@ -26,12 +26,18 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          [[ "$TAG" =~ ^(android-preview-)?v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$TAG" =~ ^((android|macos)-preview-)?v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft | grep -qx false
           mkdir files
           gh release download "$TAG" -R "$GITHUB_REPOSITORY" -D files
           cd files
-          test -s Lucid.apk
+          if [[ "$TAG" == macos-preview-v* ]]; then
+            for arch in arm64 x64; do
+              test -s "lucid-desktop-macos-$arch-${TAG#macos-preview-v}.dmg"
+            done
+          else
+            test -s Lucid.apk
+          fi
           sha256sum --check --strict SHA256SUMS
           awk '{print $2}' SHA256SUMS | sed 's/^\*//' | sort > ../manifest
           find . -type f ! -name SHA256SUMS -printf '%P\n' | sort | diff - ../manifest
