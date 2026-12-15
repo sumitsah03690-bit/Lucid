@@ -392,7 +392,7 @@ class Settings(
 
     // SponsorBlock also on songs, not only on podcast episodes; needs upstream's SponsorBlock switch on.
     var lucidSponsorBlockMusic by preference(false)
-    var lucidSpotifyLikesPush by preference(LucidSpotifyLikesPushKey, true)
+    var lucidSpotifyLikesPush by preference(LucidSpotifyLikesPushKey, false)
     var lucidSpotifyLikesPull by preference(LucidSpotifyLikesPullKey, false)
 
     // Whether a like made in Lucid, or brought in from Spotify, is also liked on YouTube Music.
@@ -707,14 +707,14 @@ class Settings(
 
     var lyricsHideStatusBarInFullscreen by preference(false)
 
-    var pauseListenHistory by preference(false)
+    var pauseListenHistory by preference(true)
     var pauseSearchHistory by preference(false)
     var hideRecentSearches by preference(HideRecentSearchesKey, false)
     var searchHistory by preference("")
     var recentPlayedSearchSongsJson by preference(RecentPlayedSearchSongsJsonKey, "")
     var historyDuration by preference(30f)
     var historyPlaylistsEnabled by preference(HistoryPlaylistsEnabledKey, false)
-    var ytmSync by preference(true)
+    var ytmSync by preference(false)
     var queueYouTubeHistoryWhenOffline by preference(false)
     var queuedYouTubeHistoryJson by preference(QueuedYouTubeHistoryJsonKey, "")
     var downloadQueueJson by preference(DownloadQueueJsonKey, "")
@@ -795,8 +795,8 @@ class Settings(
     var lastFmUsername by preference("")
     var lastFmSession by preference("")
     var lastFmSessionExpired by preference(false)
-    var lastFmEnabled by preference(true)
-    var lastFmUseNowPlaying by preference(true)
+    var lastFmEnabled by preference(false)
+    var lastFmUseNowPlaying by preference(false)
     var lastFmShowFriends by preference(true)
     var lastFmActivityEnabled by preference(true)
     var lastFmFriendsCacheUser by preference("")
@@ -813,7 +813,7 @@ class Settings(
     var listenBrainzToken by preference("")
     var listenBrainzUsername by preference("")
     var listenBrainzEnabled by preference(false)
-    var listenBrainzUseNowPlaying by preference(true)
+    var listenBrainzUseNowPlaying by preference(false)
     var listenBrainzApiUrl by preference(ListenBrainzApiUrlKey, "")
     var sonosphereToken by preference(SonosphereTokenKey, "")
     var sonosphereUsername by preference(SonosphereUsernameKey, "")
