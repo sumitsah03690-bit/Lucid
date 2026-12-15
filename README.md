@@ -9,14 +9,14 @@ Lucid puts your saved albums, followed artists, liked tracks and Spotify playlis
 
 ## Downloads
 
-### macOS 15+ · [Lucid 1.0.3 preview](https://github.com/sumitsah03690-bit/Lucid/releases/tag/macos-preview-v1.0.3)
+### macOS 15+ · [Lucid 1.0.4 preview](https://github.com/sumitsah03690-bit/Lucid/releases/tag/macos-preview-v1.0.4)
 
 | About This Mac shows | Download |
 | --- | --- |
-| Apple M-series chip | [Apple silicon DMG](https://github.com/sumitsah03690-bit/Lucid/releases/download/macos-preview-v1.0.3/lucid-desktop-macos-arm64-1.0.3.dmg) |
-| Intel processor | Pending shutdown verification |
+| Apple M-series chip | [Apple silicon DMG](https://github.com/sumitsah03690-bit/Lucid/releases/download/macos-preview-v1.0.4/lucid-desktop-macos-arm64-1.0.4.dmg) |
+| Intel processor | [Intel DMG](https://github.com/sumitsah03690-bit/Lucid/releases/download/macos-preview-v1.0.4/lucid-desktop-macos-x64-1.0.4.dmg) |
 
-[Verify checksums](https://github.com/sumitsah03690-bit/Lucid/releases/download/macos-preview-v1.0.3/SHA256SUMS) · [Installation guide](docs/install/macos.md)
+[Verify checksums](https://github.com/sumitsah03690-bit/Lucid/releases/download/macos-preview-v1.0.4/SHA256SUMS) · [Installation guide](docs/install/macos.md)
 
 This preview lacks Apple Developer ID signing and notarization. macOS may block it. New profiles start with history paused and account sync off. Existing settings may persist. Online features can still send data to providers.
 

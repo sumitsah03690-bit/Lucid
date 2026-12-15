@@ -12,7 +12,7 @@ Download published packages from [Lucid Releases](https://github.com/sumitsah036
 | iPhone and iPad | `Lucid.ipa` |
 | Windows x64 | EXE installer or x64 portable ZIP |
 | Windows ARM64 | ARM64 portable ZIP |
-| macOS 15+ | [Apple silicon DMG](https://github.com/sumitsah03690-bit/Lucid/releases/download/macos-preview-v1.0.3/lucid-desktop-macos-arm64-1.0.3.dmg) · Intel pending |
+| macOS 15+ | [Apple silicon DMG](https://github.com/sumitsah03690-bit/Lucid/releases/download/macos-preview-v1.0.4/lucid-desktop-macos-arm64-1.0.4.dmg) · [Intel DMG](https://github.com/sumitsah03690-bit/Lucid/releases/download/macos-preview-v1.0.4/lucid-desktop-macos-x64-1.0.4.dmg) |
 | Linux | AppImage for x64 or ARM64 |
 
 Choose the desktop package for your system architecture and check its checksum before opening it.
