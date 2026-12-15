@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="fastlane/metadata/android/en-US/images/icon.png" width="144" alt="Lucid heart and play icon">
+  <img src="assets/app-icons/lucid/desktop.png" width="144" alt="Lucid cyan and pink waveform">
   <h1>Lucid</h1>
   <p>Your Spotify library with playback from YouTube Music.</p>
   <p><a href="https://github.com/sumitsah03690-bit/Lucid/releases">Downloads</a> · <a href="docs/install/README.md">Installation</a> · <a href="#build-from-source">Build from source</a> · <a href="https://github.com/sumitsah03690-bit/Lucid/issues">Report a bug</a></p>
