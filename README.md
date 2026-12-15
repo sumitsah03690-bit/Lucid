@@ -2,21 +2,34 @@
   <img src="fastlane/metadata/android/en-US/images/icon.png" width="144" alt="Lucid heart and play icon">
   <h1>Lucid</h1>
   <p>Your Spotify library with playback from YouTube Music.</p>
-  <p><a href="https://github.com/sumitsah03690-bit/Lucid/releases/tag/android-preview-v1.0.2">Downloads</a> · <a href="docs/install/README.md">Installation</a> · <a href="#build-from-source">Build from source</a> · <a href="https://github.com/sumitsah03690-bit/Lucid/issues">Report a bug</a></p>
+  <p><a href="https://github.com/sumitsah03690-bit/Lucid/releases">Downloads</a> · <a href="docs/install/README.md">Installation</a> · <a href="#build-from-source">Build from source</a> · <a href="https://github.com/sumitsah03690-bit/Lucid/issues">Report a bug</a></p>
 </div>
 
 Lucid puts your saved albums, followed artists, liked tracks and Spotify playlists next to your YouTube Music library. It matches Spotify tracks to YouTube Music for audio. A free Spotify account works for library access.
 
 ## Downloads
 
-**Android preview 1.0.2 is the only public build.** [Release notes](https://github.com/sumitsah03690-bit/Lucid/releases/tag/android-preview-v1.0.2) · [SHA256SUMS](https://github.com/sumitsah03690-bit/Lucid/releases/download/android-preview-v1.0.2/SHA256SUMS)
+### macOS 15+ · [Lucid 1.0.3 preview](https://github.com/sumitsah03690-bit/Lucid/releases/tag/macos-preview-v1.0.3)
+
+| About This Mac shows | Download |
+| --- | --- |
+| Apple M-series chip | [Apple silicon DMG](https://github.com/sumitsah03690-bit/Lucid/releases/download/macos-preview-v1.0.3/lucid-desktop-macos-arm64-1.0.3.dmg) |
+| Intel processor | Pending shutdown verification |
+
+[Verify checksums](https://github.com/sumitsah03690-bit/Lucid/releases/download/macos-preview-v1.0.3/SHA256SUMS) · [Installation guide](docs/install/macos.md)
+
+This preview lacks Apple Developer ID signing and notarization. macOS may block it. New profiles start with history paused and account sync off. Existing settings may persist. Online features can still send data to providers.
+
+### Android preview 1.0.2
+
+[Release notes](https://github.com/sumitsah03690-bit/Lucid/releases/tag/android-preview-v1.0.2) · [SHA256SUMS](https://github.com/sumitsah03690-bit/Lucid/releases/download/android-preview-v1.0.2/SHA256SUMS)
 
 > [!WARNING]
 > This preview can send listening activity to YouTube Music and sync likes to Spotify when accounts are connected. It also supports manual crash log uploads. If you need read-only access, wait for a reviewed update. Keep Play Protect enabled.
 
 **[Open Android release assets](https://github.com/sumitsah03690-bit/Lucid/releases/tag/android-preview-v1.0.2)** · [Download Lucid.apk](https://github.com/sumitsah03690-bit/Lucid/releases/download/android-preview-v1.0.2/Lucid.apk)
 
-Windows, macOS, Linux and iOS downloads are pending. [All releases](https://github.com/sumitsah03690-bit/Lucid/releases)
+Windows, Linux and iOS downloads are pending. [All releases](https://github.com/sumitsah03690-bit/Lucid/releases)
 
 ## Features
 

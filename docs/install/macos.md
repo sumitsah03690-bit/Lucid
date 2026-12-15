@@ -2,7 +2,7 @@
 
 ## Download
 
-Choose the ARM64 DMG for Apple Silicon or the x64 one for Intel from [Lucid's releases](README.md#get-the-package). The app needs macOS 15 or later. The package carries everything the app runs on; no Java installation is needed.
+Choose the ARM64 DMG for Apple Silicon or the x64 one for Intel from [Lucid's releases](https://github.com/sumitsah03690-bit/Lucid/releases/tag/macos-preview-v1.0.3). The app needs macOS 15 or later. The package carries everything the app runs on; no Java installation is needed.
 
 Lucid is in no Homebrew tap. The `metrolist` cask and formula install Metrolist.
 

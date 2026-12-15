@@ -32,7 +32,9 @@ jobs:
           gh release download "$TAG" -R "$GITHUB_REPOSITORY" -D files
           cd files
           if [[ "$TAG" == macos-preview-v* ]]; then
-            for arch in arm64 x64; do
+            arches=(arm64 x64)
+            if [[ "$TAG" == macos-preview-v1.0.3 ]]; then arches=(arm64); fi
+            for arch in "${arches[@]}"; do
               test -s "lucid-desktop-macos-$arch-${TAG#macos-preview-v}.dmg"
             done
           else
