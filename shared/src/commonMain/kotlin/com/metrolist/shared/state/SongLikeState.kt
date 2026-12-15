@@ -5,9 +5,9 @@
 
 package com.metrolist.shared.state
 
-import com.meld.spotify.likes.HeldLikes
-import com.meld.spotify.likes.LocalVotes
-import com.meld.spotify.likes.SpotifyLikedOrder
+import com.sumitsah03690.lucid.spotify.likes.HeldLikes
+import com.sumitsah03690.lucid.spotify.likes.LocalVotes
+import com.sumitsah03690.lucid.spotify.likes.SpotifyLikedOrder
 import com.metrolist.innertubex.InnerTube
 import com.metrolist.shared.api.PlaylistPage
 import com.metrolist.shared.api.SongVote
@@ -68,10 +68,10 @@ object SongLikeState {
     private val _newLikes = MutableSharedFlow<SongItem>(extraBufferCapacity = 16)
     private val _likedSongsFlow = MutableStateFlow(loadLikedSongs())
     private val _likedSongRecency = MutableStateFlow<List<String>>(loadLikedSongRecency())
-    // Meld: the likes brought in from Spotify take the order they were liked in there.
+    // Lucid: the likes brought in from Spotify take the order they were liked in there.
     val likedSongRecency: StateFlow<List<String>> = SpotifyLikedOrder.ordered(_likedSongRecency)
 
-    // Meld: the list as upstream keeps it, which is what the order above is worked out from.
+    // Lucid: the list as upstream keeps it, which is what the order above is worked out from.
     internal val upstreamLikedSongRecency: List<String> get() = _likedSongRecency.value
     private val remoteSyncMutex = Mutex()
 
@@ -310,7 +310,7 @@ object SongLikeState {
         // Keep likedSongsOrderAccount on oldAccount until the likes snapshot is written so both customized and uncustomized retries stay idempotent.
         val stagedOrdersJson = Json.encodeToString(orders)
         val songsJson = Json.encodeToString(_likedSongsFlow.value)
-        // Meld: the list as upstream keeps it, not the order Spotify gives the likes.
+        // Lucid: the list as upstream keeps it, not the order Spotify gives the likes.
         val recencyJson = Json.encodeToString(_likedSongRecency.value)
         val songIds = _likedSongsFlow.value.joinToString(",", transform = SongItem::id)
         persistenceGate.withLock {
@@ -496,7 +496,7 @@ object SongLikeState {
         }
     }
 
-    // Meld: its tests of the like state wait here for the snapshot to be written.
+    // Lucid: its tests of the like state wait here for the snapshot to be written.
     internal suspend fun awaitPersistence() = remoteSyncGate.withLock { pendingWrite }.await()
 
     private fun updateLikedSongs(
@@ -535,14 +535,14 @@ object SongLikeState {
         val pending = pendingVotes().toMutableMap()
         val locallyLikedIds = pending.filterValues { it == SongVote.LIKE }.keys + activeRefresh?.likedIds.orEmpty()
         val remoteIds = songs.mapTo(mutableSetOf(), SongItem::id)
-        // Meld: a like held off YouTube that YouTube now lists is YouTube's own from here on.
+        // Lucid: a like held off YouTube that YouTube now lists is YouTube's own from here on.
         HeldLikes.confirmedByYouTube(remoteIds)
         pending.entries.removeAll { (id, vote) ->
             (vote == SongVote.LIKE && id in remoteIds) || (vote == SongVote.INDIFFERENT && id !in remoteIds)
         }
         savePendingVotes(pending)
         songs.filter { pending[it.id] == null }.forEach { removeDislike(it.id, sync = false) }
-        // Meld: the likes kept off YouTube stay, as those still on their way to it do.
+        // Lucid: the likes kept off YouTube stay, as those still on their way to it do.
         val pendingLikes = _likedSongsFlow.value.filter { it.isLocal || pending[it.id] == SongVote.LIKE || HeldLikes.isHeld(it.id) }
         val reconciledRemote = (pendingLikes + songs.filter { pending[it.id] == null }).distinctBy(SongItem::id)
         val snapshotIds = localSnapshot.mapTo(hashSetOf(), SongItem::id)
@@ -911,7 +911,7 @@ object SongLikeState {
         val previousDislikedSongIds = dislikedSongIds.value
         val pending = pendingVotes().toMutableMap()
         votes.forEach { (id, vote) ->
-            // Meld: YouTube saying it has no like for a song says nothing of a like kept off it.
+            // Lucid: YouTube saying it has no like for a song says nothing of a like kept off it.
             if (vote == SongVote.INDIFFERENT && HeldLikes.isHeld(id)) return@forEach
             if (pending[id] != null && pending[id] != vote) return@forEach
             if (pending[id] == SongVote.DISLIKE) pending.remove(id)
@@ -967,9 +967,9 @@ object SongLikeState {
         votes: Map<String, SongVote>,
         sync: Boolean = true,
     ) {
-        // Meld: the votes the user casts (an import passes sync = false) also go to Spotify.
+        // Lucid: the votes the user casts (an import passes sync = false) also go to Spotify.
         if (sync) LocalVotes.onVotes(votes)
-        // Meld: a like the user keeps off YouTube Music is held, not queued for it.
+        // Lucid: a like the user keeps off YouTube Music is held, not queued for it.
         val forYouTube = HeldLikes.forYouTube(votes)
         remoteSyncGate.withLock {
             importVoteChanges?.addAll(votes.keys)

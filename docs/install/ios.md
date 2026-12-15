@@ -15,7 +15,7 @@ Follow your tool's setup and refresh instructions. Its OS support and signing li
 
 Use the same signing account and resulting bundle ID for updates. Check the expiry shown by the tool and refresh before it expires. Refresh renews signing; download a new IPA separately to update Lucid. Keep pairing files private.
 
-The [Lucid source](https://github.com/sumitsah03690-bit/Lucid/releases/latest/download/metrolist-altstore.json) lists the published IPA for AltStore and SideStore. The app shows a notice once per new stable release and opens its release page; it does not install anything.
+The [Lucid source](https://github.com/sumitsah03690-bit/Lucid/releases/latest/download/lucid-altstore.json) lists the published IPA for AltStore and SideStore. The app shows a notice once per new stable release and opens its release page; it does not install anything.
 
 ## Signing and entitlements
 

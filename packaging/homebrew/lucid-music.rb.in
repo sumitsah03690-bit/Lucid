@@ -1,0 +1,19 @@
+cask "lucid-music" do
+  arch arm: "arm64", intel: "x64"
+
+  version "@VERSION@"
+  sha256 arm:   "@MACOS_ARM64_SHA256@",
+         intel: "@MACOS_X64_SHA256@"
+
+  url "https://github.com/sumitsah03690-bit/Lucid/releases/download/v#{version}/lucid-desktop-macos-#{arch}-#{version}.dmg"
+  name "Lucid"
+  desc "YouTube Music desktop client"
+  homepage "https://github.com/sumitsah03690-bit/Lucid"
+
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
+  app "Lucid.app"
+end

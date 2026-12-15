@@ -3,7 +3,7 @@
 Spotify GQL hash checker.
 
 Fetches the Spotify web player's JavaScript, reads the persisted-query hash of
-every GraphQL operation Meld uses, and updates docs/spotify-gql-hashes.json.
+every GraphQL operation Lucid uses, and updates docs/spotify-gql-hashes.json.
 The app reads that file from GitHub Pages when Spotify refuses a hash it has.
 
 The web player is one main script plus hundreds of chunks loaded on demand.

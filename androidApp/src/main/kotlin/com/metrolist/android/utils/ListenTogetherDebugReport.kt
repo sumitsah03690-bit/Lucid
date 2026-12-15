@@ -32,7 +32,7 @@ internal fun buildListenTogetherDebugReport(
     val logs = manager.logs.value
 
     return buildString {
-        appendLine("=== Meld Listen Together debug report ===")
+        appendLine("=== Lucid Listen Together debug report ===")
         appendLine()
 
         appendLine("-- Report --")

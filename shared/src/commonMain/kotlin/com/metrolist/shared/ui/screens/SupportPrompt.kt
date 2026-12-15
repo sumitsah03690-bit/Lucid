@@ -57,7 +57,7 @@ internal object SupportPromptSchedule {
     }
 
     /**
-     * Meld: the prompt was closed, either way. The answer above is kept for as long as the process lives, which
+     * Lucid: the prompt was closed, either way. The answer above is kept for as long as the process lives, which
      * on a phone is days: without this the prompt came back every time its screen was composed again, also
      * after "Never show this again".
      */
@@ -93,7 +93,7 @@ fun SupportPrompt() {
 
     fun dismiss() {
         SupportPromptSchedule.dismissForLaunch()
-        // Meld: closed either way, it is not shown again for a while.
+        // Lucid: closed either way, it is not shown again for a while.
         SupportPromptSchedule.closed()
         visible = false
     }
@@ -101,8 +101,8 @@ fun SupportPrompt() {
     val uriHandler = LocalUriHandler.current
     val developers =
         remember {
-            // Meld: its developer first, then Metrolist's, on whose work Meld is built.
-            listOf(AboutContributors.meld) +
+            // Lucid: its developer first, then Metrolist's, on whose work Lucid is built.
+            listOf(AboutContributors.lucid) +
                 SupportedDeveloperHandles
                     .mapNotNull { handle ->
                         AboutContributors.all.firstOrNull { it.githubHandle == handle && it.sponsorUrl != null }

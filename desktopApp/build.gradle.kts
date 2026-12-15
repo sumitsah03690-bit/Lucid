@@ -800,8 +800,8 @@ compose.desktop {
                 "-XX:ErrorFile=${
                     when (platform) {
                         "linux" -> "\$METROLIST_JVM_ERROR_FILE"
-                        "win" -> "\$USERPROFILE/.local/state/meld/logs/hs_err_pid%p.log"
-                        else -> "\$HOME/.local/state/meld/logs/hs_err_pid%p.log"
+                        "win" -> "\$USERPROFILE/.local/state/lucid/logs/hs_err_pid%p.log"
+                        else -> "\$HOME/.local/state/lucid/logs/hs_err_pid%p.log"
                     }
                 }",
             ) + desktopModuleJvmArgs + desktopMemoryJvmArgs
@@ -812,7 +812,7 @@ compose.desktop {
                 "mac" -> targetFormats(TargetFormat.Dmg)
                 else -> targetFormats(TargetFormat.Deb, TargetFormat.Rpm, TargetFormat.AppImage)
             }
-            packageName = "Meld"
+            packageName = "Lucid"
             val versionMatch =
                 Regex("""^(\d+)\.(\d+)\.(\d+)(?:-[A-Za-z0-9][A-Za-z0-9._-]*)?(?:\+[0-9A-Za-z.-]+)?$""")
                     .matchEntire(appVersion)
@@ -835,15 +835,15 @@ compose.desktop {
                     }
                     "$major.$minor.$patch"
                 } else if (platform == "mac" && versionComponents[0] == 0) {
-                    // Meld: jpackage refuses a macOS bundle whose version starts with 0. The bundle of a 0.x
+                    // Lucid: jpackage refuses a macOS bundle whose version starts with 0. The bundle of a 0.x
                     // release says 1.x; the version the app shows comes from appVersion and stays as it is.
                     (listOf(1) + versionComponents.drop(1)).joinToString(".")
                 } else {
                     versionComponents.joinToString(".")
                 }
-            description = "Meld"
+            description = "Lucid"
             copyright = "© 2026 Metrolist"
-            vendor = "Meld"
+            vendor = "Lucid"
 
             appResourcesRootDir.set(nativeResourcesDir)
 
@@ -864,20 +864,20 @@ compose.desktop {
                 iconFile.set(project.file("src/desktopMain/resources/logo.ico"))
             }
             linux {
-                // Meld: "meld" is GNOME's diff tool in every distribution; a package of that name would replace it.
-                packageName = "meld-music"
+                // Keep the Linux package name distinct from other packages named Lucid.
+                packageName = "lucid-music"
                 iconFile.set(project.file("src/desktopMain/resources/logo.png"))
                 jvmArgs += listOf("-Djava.locale.providers=CLDR,SPI", "-Dwebkit.disable.dmabuf.renderer=1")
             }
             macOS {
-                bundleID = "com.meld.desktop"
+                bundleID = "com.sumitsah03690.lucid.desktop"
                 // Bytedeco's FFmpeg dylibs are built for macOS 15; older systems fail to load them at playback.
                 minimumSystemVersion = "15.0"
                 infoPlist {
                     extraKeysRawXml =
                         """
                         <key>NSLocalNetworkUsageDescription</key>
-                        <string>Meld uses the local network to find and control casting devices.</string>
+                        <string>Lucid uses the local network to find and control casting devices.</string>
                         <key>NSBonjourServices</key>
                         <array>
                             <string>_fcast._tcp</string>
@@ -887,7 +887,7 @@ compose.desktop {
                         <array>
                             <dict>
                                 <key>CFBundleURLName</key>
-                                <string>Meld URL</string>
+                                <string>Lucid URL</string>
                                 <key>CFBundleURLSchemes</key>
                                 <array>
                                     <string>metrolist</string>
@@ -907,8 +907,8 @@ compose.desktop {
 
 val cdsCache =
     when (platform) {
-        "win" -> "\$LOCALAPPDATA/Meld/cache"
-        "mac" -> "\$HOME/Library/Caches/com.meld.desktop"
+        "win" -> "\$LOCALAPPDATA/Lucid/cache"
+        "mac" -> "\$HOME/Library/Caches/com.sumitsah03690.lucid.desktop"
         else -> "\$METROLIST_CDS_CACHE"
     }
 // Compose assigns launcherJvmArgs while registering its tasks after project evaluation.

@@ -11,9 +11,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.metrolist.shared.BuildConfig
-import com.meld.migration.LEGACY_MELD_SPOTIFY_COOKIE_KEY
-import com.meld.migration.mapLegacyMeldSettings
-import com.meld.migration.migrateLegacyMeldSettings
+import com.sumitsah03690.lucid.migration.LEGACY_MELD_SPOTIFY_COOKIE_KEY
+import com.sumitsah03690.lucid.migration.mapLegacyMeldSettings
+import com.sumitsah03690.lucid.migration.migrateLegacyMeldSettings
 import com.metrolist.shared.api.lyrics.AiProviderPresets
 import com.metrolist.shared.auth.hasSupportedYouTubeAuthCookie
 import com.metrolist.shared.backup.AutoBackupFrequency
@@ -160,15 +160,15 @@ import com.metrolist.shared.constants.LyricsShareImageStyleKey
 import com.metrolist.shared.constants.LyricsShowOriginalLyricsKey
 import com.metrolist.shared.constants.LyricsYoutubeCaptionsEnabledKey
 import com.metrolist.shared.constants.MatugenThemeKey
-import com.metrolist.shared.constants.MeldEasterEggUnlockedKey
-import com.metrolist.shared.constants.MeldSpotifyAccountKey
-import com.metrolist.shared.constants.MeldSpotifyHashesKey
-import com.metrolist.shared.constants.MeldSpotifyLikesAccountKey
-import com.metrolist.shared.constants.MeldSpotifyLikesFingerprintKey
-import com.metrolist.shared.constants.MeldSpotifyLikesPullKey
-import com.metrolist.shared.constants.MeldSpotifyLikesPushKey
-import com.metrolist.shared.constants.MeldSpotifyLikesSyncedAtKey
-import com.metrolist.shared.constants.MeldSpotifyOnHomeKey
+import com.metrolist.shared.constants.LucidEasterEggUnlockedKey
+import com.metrolist.shared.constants.LucidSpotifyAccountKey
+import com.metrolist.shared.constants.LucidSpotifyHashesKey
+import com.metrolist.shared.constants.LucidSpotifyLikesAccountKey
+import com.metrolist.shared.constants.LucidSpotifyLikesFingerprintKey
+import com.metrolist.shared.constants.LucidSpotifyLikesPullKey
+import com.metrolist.shared.constants.LucidSpotifyLikesPushKey
+import com.metrolist.shared.constants.LucidSpotifyLikesSyncedAtKey
+import com.metrolist.shared.constants.LucidSpotifyOnHomeKey
 import com.metrolist.shared.constants.MinimumSongDurationSecondsKey
 import com.metrolist.shared.constants.MonochromePlayerControlsKey
 import com.metrolist.shared.constants.MultilineSongTitlesKey
@@ -377,51 +377,51 @@ class Settings(
     var accountChannelHandle by preference("")
     var accountThumbnail by preference("")
     var spotifySession by preference("")
-    var meldSpotifyAccount by preference(MeldSpotifyAccountKey, "")
-    var meldLegacySpotifyCookie by preference(LEGACY_MELD_SPOTIFY_COOKIE_KEY, "")
-    var meldSpotifyHashes by preference(MeldSpotifyHashesKey, "")
-    var meldLibrarySpotifyOnly by preference(false)
-    var meldSearchSpotify by preference(false)
-    var meldSpotifyOnHome by preference(MeldSpotifyOnHomeKey, true)
+    var lucidSpotifyAccount by preference(LucidSpotifyAccountKey, "")
+    var lucidLegacySpotifyCookie by preference(LEGACY_MELD_SPOTIFY_COOKIE_KEY, "")
+    var lucidSpotifyHashes by preference(LucidSpotifyHashesKey, "")
+    var lucidLibrarySpotifyOnly by preference(false)
+    var lucidSearchSpotify by preference(false)
+    var lucidSpotifyOnHome by preference(LucidSpotifyOnHomeKey, true)
 
     // The home screen shows Spotify in place of YouTube Music's recommendations; the user's own rows stay.
-    var meldHomeSpotifyOnly by preference(false)
+    var lucidHomeSpotifyOnly by preference(false)
 
-    // The home screen also has rows Meld makes from the listening history, next to Spotify's own.
-    var meldHomeFromListening by preference(true)
+    // The home screen also has rows Lucid makes from the listening history, next to Spotify's own.
+    var lucidHomeFromListening by preference(true)
 
     // SponsorBlock also on songs, not only on podcast episodes; needs upstream's SponsorBlock switch on.
-    var meldSponsorBlockMusic by preference(false)
-    var meldSpotifyLikesPush by preference(MeldSpotifyLikesPushKey, true)
-    var meldSpotifyLikesPull by preference(MeldSpotifyLikesPullKey, false)
+    var lucidSponsorBlockMusic by preference(false)
+    var lucidSpotifyLikesPush by preference(LucidSpotifyLikesPushKey, true)
+    var lucidSpotifyLikesPull by preference(LucidSpotifyLikesPullKey, false)
 
-    // Whether a like made in Meld, or brought in from Spotify, is also liked on YouTube Music.
-    var meldLikesToYouTube by preference(true)
+    // Whether a like made in Lucid, or brought in from Spotify, is also liked on YouTube Music.
+    var lucidLikesToYouTube by preference(true)
 
     // The likes kept off YouTube Music, song id to the moment of the like, as JSON.
-    var meldHeldLikesJson by preference("{}")
-    var meldSpotifyLikesAccount by preference(MeldSpotifyLikesAccountKey, "")
-    var meldSpotifyLikesFingerprint by preference(MeldSpotifyLikesFingerprintKey, "")
-    var meldSpotifyLikesSyncedAt by preference(MeldSpotifyLikesSyncedAtKey, 0L)
+    var lucidHeldLikesJson by preference("{}")
+    var lucidSpotifyLikesAccount by preference(LucidSpotifyLikesAccountKey, "")
+    var lucidSpotifyLikesFingerprint by preference(LucidSpotifyLikesFingerprintKey, "")
+    var lucidSpotifyLikesSyncedAt by preference(LucidSpotifyLikesSyncedAtKey, 0L)
 
     // When this installation first brought the Spotify likes in, epoch milliseconds; 0 where it was not noted.
-    var meldSpotifyLikesFirstImportAt by preference(0L)
+    var lucidSpotifyLikesFirstImportAt by preference(0L)
 
     // The rules the origins of the likes were last told by; an older number has them told again.
-    var meldSpotifyLikeOriginsVersion by preference(0)
-    var meldEasterEggUnlocked by preference(MeldEasterEggUnlockedKey, false)
+    var lucidSpotifyLikeOriginsVersion by preference(0)
+    var lucidEasterEggUnlocked by preference(LucidEasterEggUnlockedKey, false)
 
-    // The user's own choices of a YouTube version, kept here as well so that a backup carries them (meld.db is not in one).
-    var meldManualMatches by preference("")
+    // The user's own choices of a YouTube version, kept here as well so that a backup carries them (lucid.db is not in one).
+    var lucidManualMatches by preference("")
 
     // The Spotify list the queue is being fed from, as the queue's tag and the list's name on two lines: gone on with at the next start.
-    var meldSpotifyQueueSource by preference("")
+    var lucidSpotifyQueueSource by preference("")
 
     // The order the user gave each Spotify track list, as "key=SORT" lines; a list in Spotify's own order is not kept.
-    var meldSpotifySorts by preference("")
+    var lucidSpotifySorts by preference("")
 
     // The Spotify lists kept downloaded, one "TYPE:id" per line.
-    var meldSpotifyKeptDownloads by preference("")
+    var lucidSpotifyKeptDownloads by preference("")
 
     private var storedAppLanguage by preference(AppLanguageKey, "SYSTEM")
     var appLanguage: String
@@ -780,8 +780,8 @@ class Settings(
     var discordButton1Text by preference("Listen on YouTube Music")
     var discordButton1Url by preference("{song.url}")
     var discordButton2Enabled by preference(true)
-    var discordButton2Text by preference("Visit Meld")
-    var discordButton2Url by preference("https://github.com/FrancescoGrazioso/Meld")
+    var discordButton2Text by preference("Visit Lucid")
+    var discordButton2Url by preference("https://github.com/sumitsah03690-bit/Lucid")
     var discordUsername by preference("")
     var discordName by preference("")
     var discordAvatar by preference("")
@@ -1547,11 +1547,11 @@ class Settings(
                     "lastFmSessionExpired",
                     "aiSlopBlocklistCache",
                     "aiSlopBlocklistUpdatedAt",
-                    MeldSpotifyAccountKey,
-                    MeldSpotifyHashesKey,
-                    MeldSpotifyLikesAccountKey,
-                    MeldSpotifyLikesFingerprintKey,
-                    MeldSpotifyLikesSyncedAtKey,
+                    LucidSpotifyAccountKey,
+                    LucidSpotifyHashesKey,
+                    LucidSpotifyLikesAccountKey,
+                    LucidSpotifyLikesFingerprintKey,
+                    LucidSpotifyLikesSyncedAtKey,
                     SpeedDialArtworkRefreshTimesKey,
                     "customDownloadPath",
                     DownloadQueueJsonKey,
@@ -1579,7 +1579,7 @@ class Settings(
                     "installedNightlyDigest",
                     "lastUpdateCheckTime",
                     DevtoolsUnlockedKey,
-                    MeldEasterEggUnlockedKey,
+                    LucidEasterEggUnlockedKey,
                     DevtoolsPlaybackClientKey,
                     DevtoolsBenchmarkClientsKey,
                     DesktopRenderBackendKey,

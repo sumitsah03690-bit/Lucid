@@ -1,6 +1,6 @@
 package com.metrolist.android.spotifyimport
 
-import com.meld.spotify.saveSpotifyGuestSession
+import com.sumitsah03690.lucid.spotify.saveSpotifyGuestSession
 import com.metrolist.shared.network.sharedHttpEngine
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.spotifyimport.SpotifyImportManager

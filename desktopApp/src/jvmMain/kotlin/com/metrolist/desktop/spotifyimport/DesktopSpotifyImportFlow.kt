@@ -14,7 +14,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import com.meld.spotify.saveSpotifyGuestSession
+import com.sumitsah03690.lucid.spotify.saveSpotifyGuestSession
 import com.metrolist.desktop.state.auth.AuthState
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.generated.resources.Res

@@ -4,7 +4,7 @@ inputs:
   sentry-auth-token:
     description: Sentry auth token
     required: true
-  # Meld: its own Sentry organisation and project, from the repository's variables.
+  # Lucid: its own Sentry organisation and project, from the repository's variables.
   sentry-org:
     description: Sentry organisation slug
     required: true

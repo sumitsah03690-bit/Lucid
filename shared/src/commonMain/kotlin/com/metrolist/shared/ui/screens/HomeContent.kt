@@ -76,8 +76,8 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
-import com.meld.spotify.ui.HomeExtras
-import com.meld.spotify.ui.spotifyHomeExtras
+import com.sumitsah03690.lucid.spotify.ui.HomeExtras
+import com.sumitsah03690.lucid.spotify.ui.spotifyHomeExtras
 import com.metrolist.shared.constants.CarouselItemCornerRadius
 import com.metrolist.shared.constants.CarouselItemSize
 import com.metrolist.shared.constants.CarouselItemSpacing

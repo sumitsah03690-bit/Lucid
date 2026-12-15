@@ -28,7 +28,7 @@
         android:required="false" />
 
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- Meld: the song files on the device. -->
+    <!-- Lucid: the song files on the device. -->
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.DETECT_SCREEN_CAPTURE" />
@@ -139,12 +139,12 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
             <intent-filter>
-                <action android:name="com.meld.app.action.SEARCH" />
+                <action android:name="com.sumitsah03690.lucid.action.SEARCH" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
 
             <intent-filter>
-                <action android:name="com.meld.app.action.LIBRARY" />
+                <action android:name="com.sumitsah03690.lucid.action.LIBRARY" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
 
@@ -229,7 +229,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <!-- Meld: its own scheme for the answer to a sign-in, so that it never goes to Metrolist. -->
+                <!-- Lucid: its own scheme for the answer to a sign-in, so that it never goes to Metrolist. -->
                 <data android:scheme="meld-auth" />
                 <data android:host="discord" />
                 <data android:pathPrefix="/callback" />
@@ -777,7 +777,7 @@
             android:theme="@android:style/Theme.NoDisplay"
             android:process=":crash">
             <intent-filter>
-                <action android:name="com.meld.app.action.CRASH_LOGS" />
+                <action android:name="com.sumitsah03690.lucid.action.CRASH_LOGS" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>

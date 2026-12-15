@@ -2,7 +2,7 @@
 
 ## Requirements and download
 
-Use Android 7 or later, API 24. Download the universal `Lucid.apk` from [Lucid's releases](README.md#get-the-package). The app ID is `com.sumitsah03690.lucid`, so it installs beside Meld and Metrolist; debug builds use `com.sumitsah03690.lucid.debug`.
+Use Android 7 or later, API 24. Download the universal `Lucid.apk` from [Lucid's releases](README.md#get-the-package). The app ID is `com.sumitsah03690.lucid`, so it installs beside Meld and MetroList; debug builds use `com.sumitsah03690.lucid.debug`.
 
 Lucid is not on Google Play, F-Droid, IzzyOnDroid or OpenAPK. To follow releases from a store-like app, add the repository to [Obtainium](https://github.com/ImranR98/Obtainium) by its address, `https://github.com/sumitsah03690-bit/Lucid`.
 

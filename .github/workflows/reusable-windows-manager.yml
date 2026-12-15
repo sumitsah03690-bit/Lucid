@@ -1,8 +1,8 @@
 name: Windows manager
 
-# Meld's Windows installer: the one file that installs the desktop app, registers it, and lets the app
+# Lucid's Windows installer: the one file that installs the desktop app, registers it, and lets the app
 # update itself from its settings. It is upstream's manager (MetrolistGroup/MetrolistManager, pinned),
-# with Meld's names put in by scripts/rebrand_windows_manager.py before the build, and bound to the
+# with Lucid's names put in by scripts/rebrand_windows_manager.py before the build, and bound to the
 # release whose ZIP it downloads. Without it the app can only open the release page.
 
 on:
@@ -29,7 +29,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: Check out Meld
+      - name: Check out Lucid
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
@@ -53,7 +53,7 @@ jobs:
           }
           echo "APP_VERSION=$version" >> "$GITHUB_ENV"
 
-      - name: Put Meld's names in the manager
+      - name: Put Lucid's names in the manager
         shell: bash
         run: python scripts/rebrand_windows_manager.py manager-source
 
@@ -89,7 +89,7 @@ jobs:
           const (
               TargetVersion = "$env:APP_VERSION"
               ReleaseTag = "v$env:APP_VERSION"
-              DesktopAssetName = "Meld-Desktop-Windows.zip"
+              DesktopAssetName = "Lucid-Desktop-Windows.zip"
               RepositoryOwner = "$owner"
               RepositoryName = "$name"
           )
@@ -117,7 +117,7 @@ jobs:
         run: >-
           go run github.com/akavel/rsrc@v0.10.2
           -arch amd64
-          -manifest MeldManager.exe.manifest
+          -manifest LucidManager.exe.manifest
           -ico ../desktopApp/src/desktopMain/resources/logo.ico
           -o rsrc_windows_amd64.syso
 
@@ -126,22 +126,22 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path dist | Out-Null
-          go build -trimpath -ldflags "-s -w -H=windowsgui" -o "dist/meld-installer-windows-x64-$env:APP_VERSION.exe" .
+          go build -trimpath -ldflags "-s -w -H=windowsgui" -o "dist/lucid-installer-windows-x64-$env:APP_VERSION.exe" .
 
       - name: Install, repair and uninstall end to end
         if: inputs.run-verification
         working-directory: manager-source
         shell: pwsh
         run: |
-          $env:MELD_MANAGER_E2E_BINARY = (Resolve-Path "dist/meld-installer-windows-x64-$env:APP_VERSION.exe").Path
-          $env:MELD_MANAGER_E2E_PAYLOAD = $env:PORTABLE_PAYLOAD
-          $env:MELD_MANAGER_E2E_VERSION = $env:APP_VERSION
+          $env:LUCID_MANAGER_E2E_BINARY = (Resolve-Path "dist/lucid-installer-windows-x64-$env:APP_VERSION.exe").Path
+          $env:LUCID_MANAGER_E2E_PAYLOAD = $env:PORTABLE_PAYLOAD
+          $env:LUCID_MANAGER_E2E_VERSION = $env:APP_VERSION
           go test -run TestEndToEndInstallUpdateAndUninstall -count=1 -v .
 
       - name: Upload manager artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: ${{ inputs.artifact-name }}
-          path: manager-source/dist/meld-installer-windows-x64-${{ env.APP_VERSION }}.exe
+          path: manager-source/dist/lucid-installer-windows-x64-${{ env.APP_VERSION }}.exe
           if-no-files-found: error
           retention-days: 4

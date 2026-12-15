@@ -3,7 +3,7 @@ let
   asset = release.darwin.${stdenvNoCC.hostPlatform.system};
 in
 stdenvNoCC.mkDerivation {
-  pname = "meld-music";
+  pname = "lucid-music";
   inherit (release) version;
   src = fetchurl { inherit (asset) url hash; };
   # The DMG is HFS+. 7zz keeps the runtime's symlinks with -snld.
@@ -22,21 +22,21 @@ stdenvNoCC.mkDerivation {
   installPhase = ''
     runHook preInstall
     mkdir -p $out/Applications $out/bin
-    cp -R unpacked/Meld/Meld.app $out/Applications/
+    cp -R unpacked/Lucid/Lucid.app $out/Applications/
     # The jpackage launcher finds its runtime relative to its own path, so it is called rather than linked.
-    cat > $out/bin/meld-music <<SH
+    cat > $out/bin/lucid-music <<SH
     #!/bin/sh
-    exec "$out/Applications/Meld.app/Contents/MacOS/Meld" "\$@"
+    exec "$out/Applications/Lucid.app/Contents/MacOS/Lucid" "\$@"
     SH
-    chmod +x $out/bin/meld-music
+    chmod +x $out/bin/lucid-music
     runHook postInstall
   '';
   meta = {
     description = "YouTube Music desktop client";
-    homepage = "https://github.com/FrancescoGrazioso/Meld";
+    homepage = "https://github.com/sumitsah03690-bit/Lucid";
     license = lib.licenses.gpl3;
     platforms = [ "aarch64-darwin" "x86_64-darwin" ];
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-    mainProgram = "meld-music";
+    mainProgram = "lucid-music";
   };
 }

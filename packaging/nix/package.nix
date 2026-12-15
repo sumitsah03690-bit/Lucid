@@ -1,6 +1,6 @@
 { lib, stdenv, appimageTools, fetchurl, glib-networking, makeWrapper, release }:
 let
-  pname = "meld-music";
+  pname = "lucid-music";
   version = release.version;
   asset = release.linux.${stdenv.hostPlatform.system};
   src = fetchurl { inherit (asset) url hash; };
@@ -17,14 +17,14 @@ appimageTools.wrapType2 {
     export GIO_EXTRA_MODULES="${glib-networking}/lib/gio/modules''${GIO_EXTRA_MODULES:+:$GIO_EXTRA_MODULES}"
   '';
   extraInstallCommands = ''
-    wrapProgram "$out/bin/meld-music" --set METROLIST_LAUNCHER "$out/bin/meld-music"
-    install -Dm644 ${contents}/meld-music.desktop $out/share/applications/meld-music.desktop
-    sed -i "s|^Exec=.*|Exec=$out/bin/meld-music %u|" $out/share/applications/meld-music.desktop
-    install -Dm644 ${contents}/meld-music.png $out/share/icons/hicolor/512x512/apps/meld-music.png
+    wrapProgram "$out/bin/lucid-music" --set METROLIST_LAUNCHER "$out/bin/lucid-music"
+    install -Dm644 ${contents}/lucid-music.desktop $out/share/applications/lucid-music.desktop
+    sed -i "s|^Exec=.*|Exec=$out/bin/lucid-music %u|" $out/share/applications/lucid-music.desktop
+    install -Dm644 ${contents}/lucid-music.png $out/share/icons/hicolor/512x512/apps/lucid-music.png
   '';
   meta = {
     description = "YouTube Music desktop client";
-    homepage = "https://github.com/FrancescoGrazioso/Meld";
+    homepage = "https://github.com/sumitsah03690-bit/Lucid";
     license = lib.licenses.gpl3;
     platforms = [ "x86_64-linux" "aarch64-linux" ];
     mainProgram = pname;

@@ -72,7 +72,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.meld.branding.MeldVersionEasterEgg
+import com.sumitsah03690.lucid.branding.LucidVersionEasterEgg
 import com.metrolist.shared.BuildConfig
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.about_play_favorite_song
@@ -218,7 +218,7 @@ fun AboutScreen(
             )
 
             CollaboratorsList(
-                contributors = listOf(AboutContributors.meld),
+                contributors = listOf(AboutContributors.lucid),
                 text = text,
                 title = appName.ifBlank { stringResource(Res.string.app_name) },
                 avatarSize = 64.dp,
@@ -362,7 +362,7 @@ private fun AppHeaderCard(
                 horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                MeldVersionEasterEgg {
+                LucidVersionEasterEgg {
                     InfoBadge(
                         version,
                         colorScheme.surfaceContainerHighest,

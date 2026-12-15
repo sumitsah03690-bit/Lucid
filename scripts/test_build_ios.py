@@ -36,7 +36,7 @@ def main():
     xcconfig_path = repository / "iosApp/Configuration/Config.xcconfig"
     xcconfig = xcconfig_path.read_text()
     inherited_settings = {
-        "PRODUCT_NAME": "Meld",
+        "PRODUCT_NAME": "Lucid",
         "PRODUCT_BUNDLE_IDENTIFIER": "com.sumitsah03690.lucid",
         "CODE_SIGN_ENTITLEMENTS": "Configuration/iosApp.entitlements",
         "SWIFT_VERSION": "5.9",
@@ -64,7 +64,7 @@ def main():
     reusable = (repository / ".github/workflows/reusable-ios-build.yml").read_text()
     reusable_purged = "\n".join(line for line in reusable.splitlines() if not line.lstrip().startswith("#"))
     assert 'if: inputs.staging-release-tag != \'\'' in reusable_purged
-    assert 'gh release upload "$STAGING_RELEASE_TAG" dist/Meld.ipa' in reusable_purged
+    assert 'gh release upload "$STAGING_RELEASE_TAG" dist/Lucid.ipa' in reusable_purged
     assert "if: inputs.build-ipa || inputs.upload-artifact || inputs.staging-release-tag != ''" in reusable_purged
     assert "Build iOS Simulator" not in reusable_purged
     test_job = reusable_purged.split("  build-ios:\n", 1)[1].split("  package-ios:\n", 1)[0]

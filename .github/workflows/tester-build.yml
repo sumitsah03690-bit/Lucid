@@ -47,7 +47,7 @@ jobs:
       run-verification: false
       variant: release
       upload-artifact: true
-      artifact-name: meld-android
+      artifact-name: lucid-android
       require-signing: true
     secrets:
       KEYSTORE_PATH: ${{ secrets.KEYSTORE_PATH || secrets.KEYSTORE }}
@@ -72,7 +72,7 @@ jobs:
     with:
       run-verification: false
       upload-artifact: true
-      artifact-prefix: meld-
+      artifact-prefix: lucid-
     secrets:
       LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
       LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
@@ -91,8 +91,8 @@ jobs:
     permissions:
       contents: read
     with:
-      portable-artifact: meld-desktop-windows
-      artifact-name: meld-windows-installer-check
+      portable-artifact: lucid-desktop-windows
+      artifact-name: lucid-windows-installer-check
 
   linux:
     name: Linux
@@ -106,7 +106,7 @@ jobs:
     with:
       run-verification: false
       upload-artifact: true
-      artifact-prefix: meld-
+      artifact-prefix: lucid-
     secrets:
       LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
       LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
@@ -125,7 +125,7 @@ jobs:
     with:
       run-verification: false
       upload-artifact: true
-      artifact-prefix: meld-
+      artifact-prefix: lucid-
     secrets:
       LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
       LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
@@ -147,7 +147,7 @@ jobs:
       # The optimizing link of the release framework runs out of memory on this runner.
       unoptimized-framework: true
       upload-artifact: true
-      artifact-name: meld-ios
+      artifact-name: lucid-ios
     secrets:
       LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
       LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}

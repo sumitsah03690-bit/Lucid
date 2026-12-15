@@ -8,8 +8,8 @@ package com.metrolist.android.utils
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
-import com.meld.branding.MeldAppIcon
-import com.meld.branding.meldAppIcon
+import com.sumitsah03690.lucid.branding.LucidAppIcon
+import com.sumitsah03690.lucid.branding.lucidAppIcon
 import com.metrolist.shared.settings.Settings
 
 private const val MANIFEST_PACKAGE = "com.metrolist.android"
@@ -32,30 +32,30 @@ internal val LEGACY_ALIAS_NAMES =
     )
 
 // Default keeps upstream's always-enabled alias, so existing home-screen shortcuts survive.
-internal val MeldAppIcon.aliasName: String
+internal val LucidAppIcon.aliasName: String
     get() =
         when (this) {
-            MeldAppIcon.DEFAULT -> "MainActivityOriginal"
-            MeldAppIcon.AMBER -> "MainActivityAmber"
-            MeldAppIcon.CRIMSON -> "MainActivityCrimson"
-            MeldAppIcon.MONOCHROME -> "MainActivityMonochrome"
-            MeldAppIcon.RAINBOWS -> "MainActivityRainbows"
-            MeldAppIcon.VIOLET -> "MainActivityViolet"
-            MeldAppIcon.LEGACY -> "MainActivityLegacy"
-            MeldAppIcon.EASTER_EGG -> "MainActivityEasterEgg"
+            LucidAppIcon.DEFAULT -> "MainActivityOriginal"
+            LucidAppIcon.AMBER -> "MainActivityAmber"
+            LucidAppIcon.CRIMSON -> "MainActivityCrimson"
+            LucidAppIcon.MONOCHROME -> "MainActivityMonochrome"
+            LucidAppIcon.RAINBOWS -> "MainActivityRainbows"
+            LucidAppIcon.VIOLET -> "MainActivityViolet"
+            LucidAppIcon.LEGACY -> "MainActivityLegacy"
+            LucidAppIcon.EASTER_EGG -> "MainActivityEasterEgg"
         }
 
-private val MeldAppIcon.enabledByDefault: Boolean
-    get() = this == MeldAppIcon.DEFAULT
+private val LucidAppIcon.enabledByDefault: Boolean
+    get() = this == LucidAppIcon.DEFAULT
 
 object IconUtils {
     @Synchronized
-    fun syncWithPreference(context: Context) = setIcon(context, Settings.shared.meldAppIcon)
+    fun syncWithPreference(context: Context) = setIcon(context, Settings.shared.lucidAppIcon)
 
     @Synchronized
     fun setIcon(
         context: Context,
-        icon: MeldAppIcon,
+        icon: LucidAppIcon,
     ) {
         val pm = context.packageManager
         val selectedComponent = icon.componentName(context)
@@ -69,7 +69,7 @@ object IconUtils {
             )
         }
 
-        MeldAppIcon.entries.filterNot { it == icon }.forEach { other ->
+        LucidAppIcon.entries.filterNot { it == icon }.forEach { other ->
             val component = other.componentName(context)
             if (pm.isEnabled(component, other.enabledByDefault)) {
                 pm.setComponentEnabledSetting(
@@ -92,7 +92,7 @@ object IconUtils {
         }
     }
 
-    private fun MeldAppIcon.componentName(context: Context) = ComponentName(context, "$MANIFEST_PACKAGE.$aliasName")
+    private fun LucidAppIcon.componentName(context: Context) = ComponentName(context, "$MANIFEST_PACKAGE.$aliasName")
 
     private fun PackageManager.isEnabled(
         component: ComponentName,

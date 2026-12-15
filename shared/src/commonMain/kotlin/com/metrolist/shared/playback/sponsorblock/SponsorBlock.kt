@@ -29,7 +29,7 @@ import kotlin.time.TimeSource
 
 internal val sponsorBlockCategories = setOf("sponsor", "selfpromo", "interaction")
 
-// Meld: in a song the same, and the parts of a music video that are not music.
+// Lucid: in a song the same, and the parts of a music video that are not music.
 internal val sponsorBlockMusicCategories = sponsorBlockCategories + "music_offtopic"
 
 internal fun isPodcastEpisode(song: SongItem?): Boolean = parseMusicVideoType(song?.musicVideoType) == MusicVideoType.PODCAST_EPISODE
@@ -39,8 +39,8 @@ internal fun canSkipPodcastSegments(
     enabled: Boolean,
 ): Boolean =
     enabled && song != null && !song.isLocal && !song.isUploaded && !song.id.startsWith("local_") &&
-        // Meld: songs too, where the user asked for it.
-        (isPodcastEpisode(song) || Settings.shared.meldSponsorBlockMusic)
+        // Lucid: songs too, where the user asked for it.
+        (isPodcastEpisode(song) || Settings.shared.lucidSponsorBlockMusic)
 
 internal data class SponsorBlockSegment(
     val startMs: Long,

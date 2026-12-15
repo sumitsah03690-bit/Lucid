@@ -1,0 +1,38 @@
+# Maintainer: Lucid contributors
+pkgname=lucid-music-bin
+pkgver=0.9.7
+pkgrel=1
+pkgdesc='YouTube Music client (prebuilt desktop release)'
+arch=('x86_64' 'aarch64')
+url='https://github.com/sumitsah03690-bit/Lucid'
+license=('GPL-3.0-only')
+depends=('alsa-lib' 'dbus' 'fontconfig' 'gtk3' 'hicolor-icon-theme' 'libglvnd' 'libsecret' 'libxi' 'libxrender' 'libxtst' 'webkit2gtk-4.1')
+provides=('lucid-music')
+conflicts=('lucid-music' 'lucid-music-git')
+options=('!strip' '!debug')
+_appimage=lucid-desktop-linux
+source_x86_64=("$_appimage-x64-$pkgver.AppImage::$url/releases/download/v$pkgver/$_appimage-x64-$pkgver.AppImage")
+source_aarch64=("$_appimage-arm64-$pkgver.AppImage::$url/releases/download/v$pkgver/$_appimage-arm64-$pkgver.AppImage")
+noextract=("$_appimage-x64-$pkgver.AppImage" "$_appimage-arm64-$pkgver.AppImage")
+sha256sums_x86_64=('SKIP')
+sha256sums_aarch64=('SKIP')
+
+prepare() {
+  local arch=x64
+  [[ $CARCH == aarch64 ]] && arch=arm64
+  rm -rf squashfs-root
+  chmod +x "$_appimage-$arch-$pkgver.AppImage"
+  # The AppImage runtime extracts itself without FUSE.
+  "./$_appimage-$arch-$pkgver.AppImage" --appimage-extract >/dev/null
+  sed -i -e 's|^Exec=.*|Exec=/usr/bin/lucid-music %u|' squashfs-root/lucid-music.desktop
+}
+
+package() {
+  cd squashfs-root
+  install -d "$pkgdir/opt/lucid-music" "$pkgdir/usr/bin"
+  cp -a bin lib "$pkgdir/opt/lucid-music/"
+  chmod -R u+rwX,go+rX,go-w "$pkgdir/opt/lucid-music"
+  ln -s /opt/lucid-music/bin/Lucid "$pkgdir/usr/bin/lucid-music"
+  install -Dm644 lucid-music.png "$pkgdir/usr/share/icons/hicolor/512x512/apps/lucid-music.png"
+  install -Dm644 lucid-music.desktop "$pkgdir/usr/share/applications/lucid-music.desktop"
+}

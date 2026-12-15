@@ -173,8 +173,8 @@ class AiModelCatalog(
                     .prepareGet(url) {
                         timeout { requestTimeoutMillis = 20_000 }
                         if (preset.id == "OpenRouter" || url.contains("openrouter.ai")) {
-                            header("HTTP-Referer", "https://github.com/FrancescoGrazioso/Meld")
-                            header("X-Title", "Meld")
+                            header("HTTP-Referer", "https://github.com/sumitsah03690-bit/Lucid")
+                            header("X-Title", "Lucid")
                         }
                         if (apiKey.isNotBlank()) {
                             when (preset.protocol) {

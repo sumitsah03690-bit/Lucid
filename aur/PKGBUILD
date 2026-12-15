@@ -1,23 +1,23 @@
-# Maintainer: Meld contributors
-pkgname=meld-music-git
+# Maintainer: Lucid contributors
+pkgname=lucid-music-git
 pkgver=0.9.7
 pkgrel=1
 pkgdesc='YouTube Music desktop client'
 arch=('x86_64')
-url='https://github.com/FrancescoGrazioso/Meld'
+url='https://github.com/sumitsah03690-bit/Lucid'
 license=('GPL-3.0-only')
 depends=('alsa-lib' 'dbus' 'fontconfig' 'gtk3' 'hicolor-icon-theme' 'libglvnd' 'libsecret' 'libxi' 'libxrender' 'libxtst' 'webkit2gtk-4.1')
 makedepends=('git' 'jdk21-openjdk>=21.0.13.1' 'jdk25-temurin>=25.0.5.1')
-provides=('meld-music')
-conflicts=('meld-music')
+provides=('lucid-music')
+conflicts=('lucid-music')
 options=('!strip' '!debug')
 _project_dir="$startdir/.."
 if [[ -f "$_project_dir/settings.gradle.kts" && -x "$_project_dir/gradlew" ]]; then
-  source=('meld-music.desktop')
+  source=('lucid-music.desktop')
   sha256sums=('8372ca19dcdc1147c47dedda766237b4b2df5cbaaef34034e469a98856291bfe')
 else
-  source=("meld-kmp::git+https://github.com/FrancescoGrazioso/Meld.git#branch=main"
-          'meld-music.desktop')
+  source=("lucid-kmp::git+https://github.com/sumitsah03690-bit/Lucid.git#branch=main"
+          'lucid-music.desktop')
   sha256sums=('SKIP'
               '8372ca19dcdc1147c47dedda766237b4b2df5cbaaef34034e469a98856291bfe')
 fi
@@ -26,7 +26,7 @@ _source_dir() {
   if [[ -f "$_project_dir/settings.gradle.kts" && -x "$_project_dir/gradlew" ]]; then
     printf '%s\n' "$_project_dir"
   else
-    printf '%s\n' "$srcdir/meld-kmp"
+    printf '%s\n' "$srcdir/lucid-kmp"
   fi
 }
 
@@ -49,11 +49,11 @@ build() {
 
 package() {
   cd "$(_source_dir)"
-  local appdir='desktopApp/build/compose/binaries/main-release/app/Meld'
-  install -d "$pkgdir/opt/meld-music" "$pkgdir/usr/bin" "$pkgdir/usr/share/applications" "$pkgdir/usr/share/icons/hicolor/512x512/apps"
-  cp -a "$appdir/." "$pkgdir/opt/meld-music/"
-  ln -s /opt/meld-music/bin/Meld "$pkgdir/usr/bin/meld-music"
+  local appdir='desktopApp/build/compose/binaries/main-release/app/Lucid'
+  install -d "$pkgdir/opt/lucid-music" "$pkgdir/usr/bin" "$pkgdir/usr/share/applications" "$pkgdir/usr/share/icons/hicolor/512x512/apps"
+  cp -a "$appdir/." "$pkgdir/opt/lucid-music/"
+  ln -s /opt/lucid-music/bin/Lucid "$pkgdir/usr/bin/lucid-music"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-  install -Dm644 desktopApp/src/desktopMain/resources/logo.png "$pkgdir/usr/share/icons/hicolor/512x512/apps/meld-music.png"
-  install -Dm644 "$srcdir/meld-music.desktop" "$pkgdir/usr/share/applications/meld-music.desktop"
+  install -Dm644 desktopApp/src/desktopMain/resources/logo.png "$pkgdir/usr/share/icons/hicolor/512x512/apps/lucid-music.png"
+  install -Dm644 "$srcdir/lucid-music.desktop" "$pkgdir/usr/share/applications/lucid-music.desktop"
 }

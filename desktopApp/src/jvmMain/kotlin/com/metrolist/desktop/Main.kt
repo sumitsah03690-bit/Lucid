@@ -85,9 +85,9 @@ import coil3.compose.setSingletonImageLoaderFactory
 import com.materialkolor.ktx.isLight
 import com.materialkolor.utils.ColorUtils
 import com.metrolist.desktop.backup.DesktopAutomaticBackupScheduler
-import com.meld.branding.MeldWindowIcon
-import com.meld.branding.meldWindowIconPainter
-import com.meld.desktop.meldModule
+import com.sumitsah03690.lucid.branding.LucidWindowIcon
+import com.sumitsah03690.lucid.branding.lucidWindowIconPainter
+import com.sumitsah03690.lucid.desktop.lucidModule
 import com.metrolist.desktop.backup.DesktopBackupRestoreManager
 import com.metrolist.desktop.crash.DesktopCrashRecovery
 import com.metrolist.desktop.deviceconnect.DesktopDeviceConnect
@@ -795,10 +795,10 @@ private suspend fun startupRuntimeAvailable(): Boolean {
         if (error !is Exception && error !is LinkageError) throw error
         val location = System.getProperty("java.io.tmpdir")
         val message =
-            "Meld cannot initialize its native runtime or temporary storage.\n\n" +
+            "Lucid cannot initialize its native runtime or temporary storage.\n\n" +
                 "Location: $location\n" +
                 "Error: ${error.message ?: error::class.simpleName}\n\n" +
-                "Free disk space or adjust the temporary directory, then restart Meld."
+                "Free disk space or adjust the temporary directory, then restart Lucid."
         System.err.println(message)
         error.printStackTrace(System.err)
         withTimeoutOrNull(3_000L) { startup.windowShown.await() }
@@ -811,8 +811,8 @@ private suspend fun startupRuntimeAvailable(): Boolean {
 
 private fun configureLinuxWindowIdentity() {
     if (!OsUtil.isLinux) return
-    // Meld: not "Meld", the class of the windows of GNOME's diff tool, which would take them under its icon.
-    System.setProperty("awt.app.id", "meld-music")
+    // Lucid: not "Lucid", the class of the windows of GNOME's diff tool, which would take them under its icon.
+    System.setProperty("awt.app.id", "lucid-music")
     if (WaylandScale.isNativeWaylandActive()) return
     val _ =
         runCatching {
@@ -821,7 +821,7 @@ private fun configureLinuxWindowIdentity() {
             if (toolkit.javaClass.name != "sun.awt.X11.XToolkit") return@runCatching
             toolkit.javaClass.getDeclaredField("awtAppClassName").apply {
                 isAccessible = true
-                set(null, "meld-music")
+                set(null, "lucid-music")
             }
         }
 }
@@ -1061,7 +1061,7 @@ private fun runDesktopApp(args: Array<String>) {
         DesktopUrlHandler.handleUrl(url)
     }
     if (!settings.desktopOnboardingInitialized) {
-        settings.desktopOnboardingComplete = File(XdgUtils.getXdgDataHome(), "meld/metrolist.db").isFile
+        settings.desktopOnboardingComplete = File(XdgUtils.getXdgDataHome(), "lucid/metrolist.db").isFile
         settings.desktopOnboardingInitialized = true
     }
     if (isCrashReportingAvailable()) {
@@ -1086,7 +1086,7 @@ private fun runDesktopApp(args: Array<String>) {
     flushDesktopCredentialWarnings()
     startup.trace("settings")
 
-    AppLogger.info("Main", "Meld starting up")
+    AppLogger.info("Main", "Lucid starting up")
     AppLogger.info("Main", "OS: ${OsUtil.name}")
     val javaVersion = Runtime.version()
     AppLogger.info(
@@ -1147,7 +1147,7 @@ private fun runDesktopApp(args: Array<String>) {
                     coreModule,
                     sharedModule,
                     composeStateModule,
-                    meldModule,
+                    lucidModule,
                 )
             }
             val database =
@@ -1467,7 +1467,7 @@ private fun runDesktopApp(args: Array<String>) {
             state = windowState,
             undecorated = isLinux && !useSystemWindowFrame,
             transparent = false,
-            icon = meldWindowIconPainter(),
+            icon = lucidWindowIconPainter(),
             minimumSize = DpSize(800.dp, 500.dp),
         ) {
             LaunchedEffect(awtFrame, taoWindow) {
@@ -1542,8 +1542,8 @@ private fun runDesktopApp(args: Array<String>) {
                 }
                 return@DesktopWindow
             }
-            // Meld: the window carries Meld's icon, in the shape the user picked.
-            asComposeFrameWindowScope()?.apply { MeldWindowIcon() }
+            // Lucid: the window carries Lucid's icon, in the shape the user picked.
+            asComposeFrameWindowScope()?.apply { LucidWindowIcon() }
 
             if (OsUtil.isMac) {
                 asComposeFrameWindowScope()?.apply {

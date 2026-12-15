@@ -1,7 +1,7 @@
 name: CI
 
-# Meld's own tests and a debug build of the Android app. Upstream's lint, ktlint and full test
-# suites are not gated here: Meld is rebuilt on top of them and only answers for its own code.
+# Lucid's own tests and a debug build of the Android app. Upstream's lint, ktlint and full test
+# suites are not gated here: Lucid is rebuilt on top of them and only answers for its own code.
 
 on:
   push:
@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   tests:
-    name: Meld tests
+    name: Lucid tests
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -56,13 +56,13 @@ jobs:
       - name: Test the Spotify hash script
         run: python3 -m py_compile .github/scripts/check_spotify_hashes.py
 
-      - name: Run Meld tests
+      - name: Run Lucid tests
         env:
           JAVA_TOOL_OPTIONS: -Djava.awt.headless=true
           GRADLE_OPTS: >-
             -Dorg.gradle.jvmargs="-XX:MaxRAMPercentage=60.0 -XX:+UseParallelGC -Dfile.encoding=UTF-8"
         run: >-
-          ./gradlew :shared:desktopTest --tests "com.meld.*"
+          ./gradlew :shared:desktopTest --tests "com.sumitsah03690.lucid.*"
           -x :shared:testServerWithoutReflection
           --no-daemon -Pmetrolist.sourceRevision=
 

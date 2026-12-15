@@ -81,9 +81,9 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.round
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.meld.local.localFilesLibraryRow
-import com.meld.spotify.ui.LibraryExtras
-import com.meld.spotify.ui.spotifyLibraryExtras
+import com.sumitsah03690.lucid.local.localFilesLibraryRow
+import com.sumitsah03690.lucid.spotify.ui.LibraryExtras
+import com.sumitsah03690.lucid.spotify.ui.spotifyLibraryExtras
 import com.metrolist.shared.constants.AlbumFilter
 import com.metrolist.shared.constants.GridRowSpacing
 import com.metrolist.shared.constants.GridScreenPadding
@@ -560,7 +560,7 @@ fun LibraryContent(
                             item(key = "library_extras", contentType = "status", span = { GridItemSpan(maxLineSpan) }) { status() }
                         }
                         localFilesRow?.let { row ->
-                            item(key = "meld_local_files", contentType = "local_files", span = { GridItemSpan(if (isGridView) 1 else maxLineSpan) }) {
+                            item(key = "lucid_local_files", contentType = "local_files", span = { GridItemSpan(if (isGridView) 1 else maxLineSpan) }) {
                                 row(isGridView)
                             }
                         }

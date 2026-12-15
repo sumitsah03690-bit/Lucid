@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.28.0.schema.json
+PackageIdentifier: SumitSah.Lucid
+PackageVersion: '@VERSION@'
+PackageLocale: en-US
+Publisher: sumitsah03690-bit
+PublisherUrl: https://github.com/sumitsah03690-bit
+PublisherSupportUrl: https://github.com/sumitsah03690-bit/Lucid/issues
+PackageName: Lucid Desktop
+PackageUrl: https://github.com/sumitsah03690-bit/Lucid
+License: GPL-3.0
+LicenseUrl: https://github.com/sumitsah03690-bit/Lucid/blob/v@VERSION@/LICENSE
+ShortDescription: YouTube Music desktop client
+ReleaseNotesUrl: https://github.com/sumitsah03690-bit/Lucid/releases/tag/v@VERSION@
+ManifestType: defaultLocale
+ManifestVersion: 1.28.0

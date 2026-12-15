@@ -55,13 +55,13 @@ Use macOS with Xcode, its command-line tools and an installed iOS Simulator runt
 ./scripts/build_ios.sh --sim --run
 ```
 
-The script builds the shared Kotlin framework through the Xcode project and copies the simulator app to `dist/Meld.app`. Open `iosApp/iosApp.xcodeproj` to debug the Swift host or configure signing. Direct Xcode builds and the script both derive bundle version metadata from `appVersion` through `scripts/ios_version.sh`.
+The script builds the shared Kotlin framework through the Xcode project and copies the simulator app to `dist/Lucid.app`. Open `iosApp/iosApp.xcodeproj` to debug the Swift host or configure signing. Direct Xcode builds and the script both derive bundle version metadata from `appVersion` through `scripts/ios_version.sh`.
 
 ```bash
 ./scripts/build_ios.sh --ipa
 ```
 
-This produces an unsigned `dist/Meld.ipa`. It needs signing or a sideloading tool before device installation. Linux can compile shared iOS sources but cannot build or run the Xcode app.
+This produces an unsigned `dist/Lucid.ipa`. It needs signing or a sideloading tool before device installation. Linux can compile shared iOS sources but cannot build or run the Xcode app.
 
 ## Find the code for a change
 
@@ -449,7 +449,7 @@ Resume checkpoints run every 30 seconds during playback and immediately on pause
 
 Podcast playback reads the local episode checkpoint before starting audio, falling back to YouTube's resume point or progress percentage. Library sync imports account progress only when no local checkpoint exists. Episodes restart when fewer than 30 seconds remain. Episodes with saved progress skip preload promotion so seeking finishes before audio starts.
 
-Backup restore must roll back to the exact prior settings, and exports must reject destinations pointing at the live database or its SQLite sidecars. Restores stage `song.db-wal` beside the backup database and checkpoint it before validation. The database and each sidecar are limited to 512 MiB, with 600 MiB across archive entries. iOS journals the prior settings and database before restoring and recovers an interrupted restore before starting app services. Exports suggest `meld-backup-YYYYMMDD-HHMMSS.zip` in local time.
+Backup restore must roll back to the exact prior settings, and exports must reject destinations pointing at the live database or its SQLite sidecars. Restores stage `song.db-wal` beside the backup database and checkpoint it before validation. The database and each sidecar are limited to 512 MiB, with 600 MiB across archive entries. iOS journals the prior settings and database before restoring and recovers an interrupted restore before starting app services. Exports suggest `lucid-backup-YYYYMMDD-HHMMSS.zip` in local time.
 
 Android backup snapshots use Room's writer connection: `VACUUM INTO` on API 30+, otherwise a copy of the main file and WAL under an exclusive transaction, checkpointed into the staged copy. Each export stages its snapshot and archive in its own private cache directory, including while the destination provider is opening the output. After a failed Android legacy migration, onboarding can create an empty library while keeping the original database under the private `files/legacy-library-recovery/` directory.
 

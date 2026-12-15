@@ -4,13 +4,13 @@
 
 Release AppImages target x64 and ARM64 on glibc-based distributions. The packaging workflow builds on Ubuntu 24.04; that does not establish compatibility with every older distribution. The AppImage carries everything the app runs on, FFmpeg included; no Java installation is needed.
 
-Choose x64 for `uname -m` output `x86_64`, or ARM64 for `aarch64`. Get the matching package from [Meld's releases](README.md#get-the-package).
+Choose x64 for `uname -m` output `x86_64`, or ARM64 for `aarch64`. Get the matching package from [Lucid's releases](README.md#get-the-package).
 
 Use X11 or XWayland. Login needs GTK3/WebKitGTK 4.1. Saved credentials need Secret Service, libsecret, `secret-tool` and `dbus-send`. Native audio output uses PipeWire 1.2.7 or newer and does not require the PipeWire ALSA plugin. When PipeWire is unavailable, Metrolist uses Java Sound; PulseAudio playback through that fallback needs your distribution's ALSA integration. See [Linux setup](../desktop.md#linux-login) and [audio setup](../desktop.md#linux-audio-setup). Startup rejects Omarchy when `os-release` identifies it or its `omarchy-version` tool exists in a standard install path or under `OMARCHY_PATH`, and links to [stopomarchy.org](https://stopomarchy.org/). Configuration directories, pacman repository entries and environment paths without the tool do not trigger rejection.
 
 ### The name on Linux
 
-The application is Meld, and that is what its window and menu entry say. Wherever a name is shared with other software, it is `meld-music`: the desktop entry `meld-music.desktop`, the window class, and the package and command of the recipes below. `meld` on Linux is GNOME's diff tool, and the two must be able to live on one system.
+The application is Lucid, and that is what its window and menu entry say. Wherever a name is shared with other software, it is `lucid-music`: the desktop entry `lucid-music.desktop`, the window class, and the package and command of the recipes below. `lucid` on Linux is GNOME's diff tool, and the two must be able to live on one system.
 
 ## Install and verify
 
@@ -19,39 +19,39 @@ The application is Meld, and that is what its window and menu entry say. Whereve
 3. Mark it executable and run it:
 
 ```sh
-chmod u+x -- ./meld-desktop-linux-x64-VERSION.AppImage
-./meld-desktop-linux-x64-VERSION.AppImage
+chmod u+x -- ./lucid-desktop-linux-x64-VERSION.AppImage
+./lucid-desktop-linux-x64-VERSION.AppImage
 ```
 
 Substitute the downloaded filename. Check playback, sign-in and retained credentials after restart.
 
-The first launch adds Meld to the application menu. If a tool such as Gear Lever already manages the launcher, Meld skips its own registration when launched with a nonempty `DESKTOPINTEGRATION` setting. To skip it when launching by hand, run:
+The first launch adds Lucid to the application menu. If a tool such as Gear Lever already manages the launcher, Lucid skips its own registration when launched with a nonempty `DESKTOPINTEGRATION` setting. To skip it when launching by hand, run:
 
 ```sh
-DESKTOPINTEGRATION=1 ./meld-desktop-linux-x64-VERSION.AppImage
+DESKTOPINTEGRATION=1 ./lucid-desktop-linux-x64-VERSION.AppImage
 ```
 
 This does not remove launchers already present.
 
 ## Package managers
 
-Nothing publishes Meld to a package manager yet. The `metrolist` packages of Homebrew, the AUR, Nix and flatpark install Metrolist, not Meld.
+Nothing publishes Lucid to a package manager yet. The `metrolist` packages of Homebrew, the AUR, Nix and flatpark install Metrolist, not Lucid.
 
 The repository keeps recipes a maintainer can adopt, none of them published:
 
-- **Arch Linux:** `meld-music-bin`, which repackages the release AppImages, and `meld-music-git`, which builds from source. See the [Arch package notes](../../packaging/aur/README.md).
-- **Flatpak:** a manifest for a local build, `flatpak/com.meld.desktop.yaml`. Inside its sandbox the download folder can only be Downloads or Music. See [distribution](../distribution.md#flatpak).
+- **Arch Linux:** `lucid-music-bin`, which repackages the release AppImages, and `lucid-music-git`, which builds from source. See the [Arch package notes](../../packaging/aur/README.md).
+- **Flatpak:** a manifest for a local build, `flatpak/com.sumitsah03690.lucid.desktop.yaml`. Inside its sandbox the download folder can only be Downloads or Music. See [distribution](../distribution.md#flatpak).
 
 ### Nix
 
 The repository's flake wraps the release AppImage for x86_64 and aarch64 Linux, once a release with Linux packages exists and its hashes are in `packaging/release.json`:
 
 ```sh
-nix run github:FrancescoGrazioso/Meld
-nix profile install github:FrancescoGrazioso/Meld
+nix run github:sumitsah03690-bit/Lucid
+nix profile install github:sumitsah03690-bit/Lucid
 ```
 
-The command is `meld-music`. To use it from a NixOS or Home Manager configuration, add `github:FrancescoGrazioso/Meld` as an input and include `inputs.meld.packages.${pkgs.stdenv.hostPlatform.system}.default` in your packages. See [distribution](../distribution.md#nix) for the state of that file.
+The command is `lucid-music`. To use it from a NixOS or Home Manager configuration, add `github:sumitsah03690-bit/Lucid` as an input and include `inputs.lucid.packages.${pkgs.stdenv.hostPlatform.system}.default` in your packages. See [distribution](../distribution.md#nix) for the state of that file.
 
 ## Update and uninstall
 
@@ -63,11 +63,11 @@ For silent playback, check that PipeWire is running and the correct output devic
 
 ### Storage paths
 
-Meld keeps its files in a `meld` directory under each of the XDG base directories, and uses the default home directories when `XDG_DATA_HOME`, `XDG_CONFIG_HOME`, `XDG_CACHE_HOME`, or `XDG_STATE_HOME` is unset, empty, or relative. If an older setup stored files under a relative path, set that variable to the absolute path of the existing directory to keep using those files. Meld does not move them automatically.
+Lucid keeps its files in a `lucid` directory under each of the XDG base directories, and uses the default home directories when `XDG_DATA_HOME`, `XDG_CONFIG_HOME`, `XDG_CACHE_HOME`, or `XDG_STATE_HOME` is unset, empty, or relative. If an older setup stored files under a relative path, set that variable to the absolute path of the existing directory to keep using those files. Lucid does not move them automatically.
 
 ### Sonos and DLNA with firewalld
 
-Discovery sends SSDP searches to `239.255.255.250:1900`. Speakers reply from UDP port 1900 to a temporary local UDP port. Allowing only incoming destination port 1900 does not allow these replies. Meld serves cast audio on TCP port `57643` for the entire session, including song changes. This applies to Google Cast and FCast too. The app reports an error if it cannot bind this port or if the receiver has not requested the stream after 15 seconds of requested playback. A missing request can indicate a firewall, routing or receiver problem.
+Discovery sends SSDP searches to `239.255.255.250:1900`. Speakers reply from UDP port 1900 to a temporary local UDP port. Allowing only incoming destination port 1900 does not allow these replies. Lucid serves cast audio on TCP port `57643` for the entire session, including song changes. This applies to Google Cast and FCast too. The app reports an error if it cannot bind this port or if the receiver has not requested the stream after 15 seconds of requested playback. A missing request can indicate a firewall, routing or receiver problem.
 
 Check the Wi-Fi or Ethernet interface's zone with `firewall-cmd --get-active-zones`. For a speaker at `192.168.8.50` in the `public` zone, allow its discovery replies and audio requests:
 
@@ -76,4 +76,4 @@ sudo firewall-cmd --zone=public --add-rich-rule='rule family="ipv4" source addre
 sudo firewall-cmd --zone=public --add-rich-rule='rule family="ipv4" source address="192.168.8.50/32" port port="57643" protocol="tcp" accept'
 ```
 
-Replace the example IP and zone with your speaker and network. Repeat for each speaker, including members of a Sonos group that fetch audio. Reopen the cast picker after changing the rules. Once discovery and playback work, repeat the same commands with `--permanent` to keep the rules after a restart. See the [firewalld rich rule reference](https://firewalld.org/documentation/man-pages/firewalld.richlanguage.html) for address and port matching. mDNS alone does not discover DLNA or Sonos devices in Meld.
+Replace the example IP and zone with your speaker and network. Repeat for each speaker, including members of a Sonos group that fetch audio. Reopen the cast picker after changing the rules. Once discovery and playback work, repeat the same commands with `--permanent` to keep the rules after a restart. See the [firewalld rich rule reference](https://firewalld.org/documentation/man-pages/firewalld.richlanguage.html) for address and port matching. mDNS alone does not discover DLNA or Sonos devices in Lucid.

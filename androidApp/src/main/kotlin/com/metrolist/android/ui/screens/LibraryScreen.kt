@@ -84,8 +84,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.meld.spotify.library.refreshSpotifyInLibrary
-import com.meld.spotify.ui.spotifyLibraryExtras
+import com.sumitsah03690.lucid.spotify.library.refreshSpotifyInLibrary
+import com.sumitsah03690.lucid.spotify.ui.spotifyLibraryExtras
 import com.metrolist.android.LocalMiniPlayerBottomInset
 import com.metrolist.android.extensions.isInternetConnected
 import com.metrolist.android.listentogether.AndroidListenTogetherManager

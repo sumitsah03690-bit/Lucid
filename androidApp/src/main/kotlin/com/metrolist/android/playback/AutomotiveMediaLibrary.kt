@@ -8,7 +8,7 @@ import androidx.core.net.toUri
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.session.MediaConstants
-import com.meld.spotify.library.SpotifyInAuto
+import com.sumitsah03690.lucid.spotify.library.SpotifyInAuto
 import com.metrolist.android.R
 import com.metrolist.android.constants.MediaSessionConstants
 import com.metrolist.android.viewmodels.loadOrderedCachedSongs
@@ -521,7 +521,7 @@ internal class AutomotiveMediaLibrary(
             } else {
                 pins.map(::pinnedPlaylist)
             }
-        // Meld: the Spotify library comes first, when an account is connected.
+        // Lucid: the Spotify library comes first, when an account is connected.
         val spotify =
             listOfNotNull(
                 SpotifyInAuto.instance()?.takeIf { it.available }?.let {
@@ -679,7 +679,7 @@ internal class AutomotiveMediaLibrary(
                     Settings.shared.getAutomotivePinnedPlaylists().map(::pinnedPlaylist)
                 }
 
-                // Meld: the Liked Songs and the playlists of the Spotify library, as folders.
+                // Lucid: the Liked Songs and the playlists of the Spotify library, as folders.
                 SpotifyInAuto.ROOT -> {
                     SpotifyInAuto
                         .instance()
@@ -689,7 +689,7 @@ internal class AutomotiveMediaLibrary(
                 }
 
                 else -> {
-                    // Meld: a Spotify list shows its tracks as Spotify has them; the service plays them through Meld.
+                    // Lucid: a Spotify list shows its tracks as Spotify has them; the service plays them through Lucid.
                     SpotifyInAuto
                         .instance()
                         ?.tracks(parentId)
@@ -797,7 +797,7 @@ internal class AutomotiveMediaLibrary(
                     listOf(AutomotiveMediaIds.PLAYLISTS, AutomotiveMediaIds.YOUTUBE_PLAYLISTS)
                 }
 
-                // Meld
+                // Lucid
                 SpotifyInAuto.isList(mediaId) -> {
                     listOf(SpotifyInAuto.ROOT)
                 }

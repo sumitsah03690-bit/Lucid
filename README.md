@@ -68,7 +68,7 @@ cd Lucid
 ./gradlew :desktopApp:createDistributable
 ```
 
-Build iOS with Xcode on macOS. See the [development guide](docs/development.md) for setup and [release documentation](docs/releasing.md) for packaging and signing. The code retains the upstream Kotlin package names to simplify updating from Meld and MetroList.
+Build iOS with Xcode on macOS. See the [development guide](docs/development.md) for setup and [release documentation](docs/releasing.md) for packaging and signing. Lucid-specific code uses the `com.sumitsah03690.lucid` namespace. Inherited interoperability code keeps the upstream protocol identifiers.
 
 ## Credits
 

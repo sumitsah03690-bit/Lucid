@@ -58,8 +58,8 @@ import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
 import com.metrolist.android.App
 import com.metrolist.android.MainActivity
-import com.meld.android.local.localFileResource
-import com.meld.spotify.library.SpotifyInAuto
+import com.sumitsah03690.lucid.android.local.localFileResource
+import com.sumitsah03690.lucid.spotify.library.SpotifyInAuto
 import com.metrolist.android.R
 import com.metrolist.android.cast.AndroidMdnsCastDiscovery
 import com.metrolist.android.constants.MediaSessionConstants
@@ -3323,7 +3323,7 @@ class MusicService :
     ): PlaybackFetchResult =
         withContext(Dispatchers.IO) {
             val connected = PlaybackNetworkStateStore.current.connected
-            // Meld: a song file of the device is played from where it is.
+            // Lucid: a song file of the device is played from where it is.
             localFileResource(song)?.let { return@withContext PlaybackFetchResult(resource = it) }
             // Video mode stays on across songs, but a plain song has no video of its own, so its saved file wins.
             val skipSavedAudio = wantVideo && connected && (song.isVideoSong || song.isPodcast)
@@ -3948,7 +3948,7 @@ class MusicService :
                 playable
             }
 
-        // Meld: a track of a Spotify list is queued through Meld's own playback, which matches it to YouTube.
+        // Lucid: a track of a Spotify list is queued through Lucid's own playback, which matches it to YouTube.
         private fun addsSpotifyTrack(item: MediaItem): Boolean {
             val picked = AutomotiveMediaIds.browseSong(item.mediaId) ?: return false
             return SpotifyInAuto.instance()?.addToQueue(picked.parentId, picked.songId) == true
@@ -4017,7 +4017,7 @@ class MusicService :
                 ) {
                     throw CancellationException()
                 }
-                // Meld: a track of a Spotify list is played as the app's own list plays it, by Meld's playback: the
+                // Lucid: a track of a Spotify list is played as the app's own list plays it, by Lucid's playback: the
                 // queue starts with it and is matched to YouTube as it is fed. Nothing is handed to the session.
                 if (!AndroidListenTogetherManager.isGuestPlaybackLocked) {
                     val picked = mediaItems.singleOrNull()?.mediaId?.let(AutomotiveMediaIds::browseSong)

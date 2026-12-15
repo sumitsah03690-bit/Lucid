@@ -5,12 +5,12 @@
 
 package com.metrolist.desktop.state.playback
 
-import com.meld.desktop.local.DesktopLocalFiles
+import com.sumitsah03690.lucid.desktop.local.DesktopLocalFiles
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
-import com.meld.spotify.playback.spotifySourcePending
+import com.sumitsah03690.lucid.spotify.playback.spotifySourcePending
 import com.metrolist.desktop.deviceconnect.DesktopDeviceConnect
 import com.metrolist.desktop.playback.PlaybackErrorReporter
 import com.metrolist.desktop.state.app.AppState
@@ -191,7 +191,7 @@ internal fun localPlaybackResource(
     videoId: String,
     hints: ContentHints,
 ): PlaybackResource? {
-    // Meld: a song file of the music folder is known by its number alone.
+    // Lucid: a song file of the music folder is known by its number alone.
     DesktopLocalFiles.shared.resourceOf(videoId)?.let { return it }
     val uri = validatedLocalMediaUrl(hints.endpointParams ?: videoId.takeIf { it.startsWith("file:") }) ?: return null
     return PlaybackResource(
@@ -2490,7 +2490,7 @@ object PlayerState {
     private fun canLoadRecommendations(song: SongItem): Boolean =
         Settings.shared.autoLoadMore && repeatMode == RepeatMode.OFF && !isListenTogetherGuest() && !deviceConnect.isFollowing &&
             !syncSession.finite && !syncSession.recommendationsLocked && queue.currentItem()?.id == song.id &&
-            // Meld: a Spotify source is queued lazily; recommendations belong after its last track.
+            // Lucid: a Spotify source is queued lazily; recommendations belong after its last track.
             !spotifySourcePending()
 
     private fun maybePrefetchRecommendationsForCurrentQueue(song: SongItem) {
@@ -4115,7 +4115,7 @@ object PlayerState {
         )
     }
 
-    // Meld: ignoreLock is for the Spotify feeder's own reorder; the lock is for the user's drags.
+    // Lucid: ignoreLock is for the Spotify feeder's own reorder; the lock is for the user's drags.
     fun reorderQueue(
         order: List<Int>,
         ignoreLock: Boolean = false,

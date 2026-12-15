@@ -2,7 +2,7 @@
 
 package com.metrolist.android.spotifyimport
 
-import com.meld.android.spotify.isGoogleSignInStep
+import com.sumitsah03690.lucid.android.spotify.isGoogleSignInStep
 import android.annotation.SuppressLint
 import android.content.pm.ApplicationInfo
 import android.graphics.Bitmap
@@ -209,12 +209,12 @@ fun SpotifyLoginScreen(
                                     ): Boolean {
                                         if (!request.isForMainFrame ||
                                             isTrustedLoginUrl(request.url.toString(), "https://accounts.spotify.com") ||
-                                            // Meld: "Continue with Google" passes through more of Google's hosts than the one upstream knows.
+                                            // Lucid: "Continue with Google" passes through more of Google's hosts than the one upstream knows.
                                             isGoogleSignInStep(request.url.toString())
                                         ) {
                                             return false
                                         }
-                                        // Meld: where the sign-in leaves the app for the browser, which a sign-in rarely survives.
+                                        // Lucid: where the sign-in leaves the app for the browser, which a sign-in rarely survives.
                                         Timber.tag(TAG).w("Spotify WebView leaves for host=%s path=%s", request.url.host, request.url.path)
                                         openExternalLoginUrl(view.context, request.url.toString())
                                         return true
@@ -323,13 +323,13 @@ private fun isSpotifyHost(host: String?): Boolean = host == "spotify.com" || hos
 /**
  * Android WebView sends the app's package name in `X-Requested-With` on every request. Since 2026-12-01
  * Spotify's `/login/code/send` answers HTTP 400 `internal_error` ("Something went wrong" right after the
- * email step) when that header says `com.meld.app`, while the same build under another package, a debug
+ * email step) when that header says `com.sumitsah03690.lucid`, while the same build under another package, a debug
  * build for one, gets Spotify's captcha and signs in. So the header must not carry the package:
  * - where the WebView supports it, the header is not sent at all;
  * - otherwise Spotify's pages set it themselves to the browser value `XMLHttpRequest` on their own
  *   requests ([REQUESTED_WITH_OVERRIDE_JS]); WebView only adds the package when the header is missing.
  *
- * Returns how the header is handled, for the log. The same fix is on Meld's pre-KMP line.
+ * Returns how the header is handled, for the log. The same fix is on Lucid's pre-KMP line.
  */
 private fun installRequestedWithOverride(webView: WebView): String =
     when {
@@ -353,8 +353,8 @@ private const val REQUESTED_WITH_ON_PAGE_STARTED = "pageStarted"
 /** Sets `X-Requested-With: XMLHttpRequest` on the page's same-origin fetch and XHR requests. */
 private const val REQUESTED_WITH_OVERRIDE_JS = """
 (() => {
-  if (window.__meldRequestedWith) return;
-  window.__meldRequestedWith = true;
+  if (window.__lucidRequestedWith) return;
+  window.__lucidRequestedWith = true;
   const value = 'XMLHttpRequest';
   const sameOrigin = (url) => {
     try { return new URL(url, location.href).origin === location.origin; } catch (e) { return false; }
@@ -370,11 +370,11 @@ private const val REQUESTED_WITH_OVERRIDE_JS = """
   const open = XMLHttpRequest.prototype.open;
   const send = XMLHttpRequest.prototype.send;
   XMLHttpRequest.prototype.open = function (method, url) {
-    this.__meldSameOrigin = sameOrigin(url);
+    this.__lucidSameOrigin = sameOrigin(url);
     return open.apply(this, arguments);
   };
   XMLHttpRequest.prototype.send = function () {
-    if (this.__meldSameOrigin) {
+    if (this.__lucidSameOrigin) {
       try { this.setRequestHeader('X-Requested-With', value); } catch (e) {}
     }
     return send.apply(this, arguments);
@@ -390,8 +390,8 @@ private const val REQUESTED_WITH_OVERRIDE_JS = """
 private const val REFUSALS_TO_CONSOLE =
     """
     (function () {
-      if (window.__meldRefusals) return;
-      window.__meldRefusals = true;
+      if (window.__lucidRefusals) return;
+      window.__lucidRefusals = true;
       var original = window.fetch;
       if (!original) return;
       window.fetch = function () {

@@ -1,9 +1,9 @@
 package com.metrolist.shared.ui.navigation
 
-import com.meld.spotify.library.SpotifyCollectionType
+import com.sumitsah03690.lucid.spotify.library.SpotifyCollectionType
 import kotlinx.serialization.Serializable
 
-// Meld's routes. They live in this package because `Screen` is sealed; keeping them out of Screen.kt
+// Lucid's routes. They live in this package because `Screen` is sealed; keeping them out of Screen.kt
 // keeps that upstream file untouched.
 
 /** One playlist folder of the Spotify library. */

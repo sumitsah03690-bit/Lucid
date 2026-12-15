@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Lucid
+Comment=YouTube Music desktop client
+Exec=/usr/bin/lucid-music %u
+Icon=lucid-music
+Terminal=false
+StartupWMClass=lucid-music
+Categories=AudioVideo;Player;
+MimeType=x-scheme-handler/metrolist;x-scheme-handler/meld-auth;

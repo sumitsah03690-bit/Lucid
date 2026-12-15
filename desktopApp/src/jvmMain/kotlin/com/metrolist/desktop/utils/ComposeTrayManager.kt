@@ -8,7 +8,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.window.WindowState
-import com.meld.branding.meldTrayIcon
+import com.sumitsah03690.lucid.branding.lucidTrayIcon
 import com.metrolist.desktop.state.app.DesktopNavigation
 import com.metrolist.desktop.state.app.UiState
 import com.metrolist.desktop.state.playback.ListenTogetherState
@@ -174,8 +174,8 @@ object ComposeTrayManager {
         val currentTrack = PlayerState.currentTrack
         val isListenTogetherGuest = ListenTogetherState.isListenTogetherGuest()
 
-        // Meld: the chosen app icon; upstream's macOS menu bar icon is a template image the system tints.
-        val icon = meldTrayIcon(darkMenuBar = true)
+        // Lucid: the chosen app icon; upstream's macOS menu bar icon is a template image the system tints.
+        val icon = lucidTrayIcon(darkMenuBar = true)
 
         val strUnknownTitle = stringResource(Res.string.tray_unknown_title)
         val strUnknown = stringResource(Res.string.tray_unknown)
@@ -200,7 +200,7 @@ object ComposeTrayManager {
                 } else {
                     stringResource(Res.string.tray_tooltip_paused, title, artistStr)
                 }
-            } ?: "Meld"
+            } ?: "Lucid"
 
         val currentArtistLabel =
             currentTrack?.let { track ->

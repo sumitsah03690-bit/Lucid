@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Lucid
+Comment=Stream and manage your YouTube Music library
+Exec=com.sumitsah03690.lucid.desktop %u
+Icon=com.sumitsah03690.lucid.desktop
+Terminal=false
+Categories=AudioVideo;Player;Music;
+StartupWMClass=lucid-music
+Keywords=music;player;youtube;streaming;
+MimeType=x-scheme-handler/metrolist;x-scheme-handler/meld-auth;

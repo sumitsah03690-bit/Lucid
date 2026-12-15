@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Write an AltStore/SideStore source for a stable release IPA.
 
-The release publishes it as `metrolist-altstore.json`, so the stable source URL is
-https://github.com/sumitsah03690-bit/Lucid/releases/latest/download/metrolist-altstore.json.
+The release publishes it as `lucid-altstore.json`, so the stable source URL is
+https://github.com/sumitsah03690-bit/Lucid/releases/latest/download/lucid-altstore.json.
 """
 
 import argparse

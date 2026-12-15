@@ -2,7 +2,7 @@ package com.metrolist.android.playback
 
 import android.content.Context
 import androidx.media3.common.Player
-import com.meld.spotify.playback.spotifySourcePending
+import com.sumitsah03690.lucid.spotify.playback.spotifySourcePending
 import com.metrolist.android.R
 import com.metrolist.android.deviceconnect.AndroidDeviceConnect
 import com.metrolist.android.listentogether.AndroidListenTogetherManager
@@ -824,7 +824,7 @@ internal class AndroidQueueCoordinator(
             shouldBootstrapQueueRecommendations(
             isFiniteQueue,
             Settings.shared.autoLoadMore,
-            // Meld: a Spotify source is queued lazily, like a playlist with pages left.
+            // Lucid: a Spotify source is queued lazily, like a playlist with pages left.
             playlistPage?.hasMore == true || spotifySourcePending(),
         )
 

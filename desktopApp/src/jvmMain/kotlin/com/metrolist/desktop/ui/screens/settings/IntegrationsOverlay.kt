@@ -24,7 +24,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
-import com.meld.desktop.spotify.rememberSpotifySignIn
+import com.sumitsah03690.lucid.desktop.spotify.rememberSpotifySignIn
 import com.metrolist.desktop.auth.DesktopDiscordLogin
 import com.metrolist.desktop.state.app.AppState
 import com.metrolist.desktop.state.app.UiState
@@ -57,7 +57,7 @@ fun IntegrationsOverlay(colorScheme: ColorScheme) {
         Card(
             modifier =
                 Modifier
-                    // Meld: below the title bar, as the Settings overlay is; Windows takes clicks on the bar for dragging the window.
+                    // Lucid: below the title bar, as the Settings overlay is; Windows takes clicks on the bar for dragging the window.
                     .windowInsetsPadding(LocalCaptionBarInsets.current.only(WindowInsetsSides.Top))
                     .padding(16.dp)
                     .widthIn(max = 1180.dp)

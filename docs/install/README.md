@@ -15,7 +15,7 @@ Download published packages from [Lucid Releases](https://github.com/sumitsah036
 | macOS | DMG for Apple silicon or Intel |
 | Linux | AppImage for x64 or ARM64 |
 
-Desktop assets currently use inherited Meld filenames. Choose by architecture and verify each download against the checksum file from the same Lucid release.
+Choose the desktop package for your system architecture and check its checksum before opening it.
 
 ## Verify a download
 
@@ -56,6 +56,6 @@ Export a backup from Lucid’s settings and keep it outside the installation dir
 
 Use the same platform, architecture and installation method for updates. Avoid downgrading a database created by a newer version; see [downgrade safety](../crash-recovery.md). Uninstalling a mobile app deletes its local data. Removing a desktop application can leave settings, credentials, caches and downloaded music behind.
 
-Lucid’s Android and iOS app IDs are distinct from Meld’s. Export and import a backup when moving from Meld, then sign in again.
+Lucid has separate Android and iOS app IDs. If you are moving from Meld, export a backup before installing Lucid and sign in again after restoring it.
 
 If installation or startup still fails, include the package filename, app version, OS version, CPU architecture and exact error in a report to the [issue tracker](https://github.com/sumitsah03690-bit/Lucid/issues). For desktop failures, collect the [application log](../desktop.md#logs-and-profiling). Remove account details and tokens before sharing logs.

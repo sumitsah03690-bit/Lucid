@@ -26,14 +26,14 @@ on:
       artifact-name:
         description: Workflow artifact name
         required: false
-        default: Meld-iOS-IPA
+        default: Lucid-iOS-IPA
         type: string
       build-ipa:
         description: Build the IPA for releases and nightlies
         required: false
         default: false
         type: boolean
-      # Meld: the optimizing link of the release Kotlin framework needs more memory than GitHub's macOS runners have.
+      # Lucid: the optimizing link of the release Kotlin framework needs more memory than GitHub's macOS runners have.
       unoptimized-framework:
         description: Link the release Kotlin framework without the optimization passes
         required: false
@@ -180,7 +180,7 @@ jobs:
     name: Package iOS IPA
     if: inputs.build-ipa || inputs.upload-artifact || inputs.staging-release-tag != ''
     runs-on: ${{ inputs.flex-scheduling && 'macos-26;scheduling=flex' || 'macos-26' }}
-    # Meld: 60, not 45. The whole job takes 26 minutes on GitHub's own macOS runners with the caches warm.
+    # Lucid: 60, not 45. The whole job takes 26 minutes on GitHub's own macOS runners with the caches warm.
     timeout-minutes: 60
     env:
       LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
@@ -249,7 +249,7 @@ jobs:
           test -n "$LASTFM_API_KEY" || { echo "LASTFM_API_KEY is required for tester releases" >&2; exit 1; }
           test -n "$LASTFM_SECRET" || { echo "LASTFM_SECRET is required for tester releases" >&2; exit 1; }
 
-      # Meld: a Gradle property in the checkout, so that the Gradle run Xcode starts reads it as this one does.
+      # Lucid: a Gradle property in the checkout, so that the Gradle run Xcode starts reads it as this one does.
       - name: Link the Kotlin framework without optimizations
         if: inputs.unoptimized-framework
         run: printf '\nmeld.ios.unoptimizedRelease=true\n' >> gradle.properties
@@ -295,7 +295,7 @@ jobs:
           actual_sha256="$(shasum -a 256 "$cli")"
           [[ "${actual_sha256%% *}" == "$sha256" ]]
           chmod +x "$cli"
-          dsyms="iosApp/build/Meld.xcarchive/dSYMs"
+          dsyms="iosApp/build/Lucid.xcarchive/dSYMs"
           find "$dsyms" -maxdepth 1 -name '*.dSYM' | grep -q . || { echo "No dSYMs in $dsyms" >&2; exit 1; }
           "$cli" debug-files upload \
             --org "$SENTRY_ORG" \
@@ -309,7 +309,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7 / v4
         with:
           name: ${{ inputs.artifact-name }}
-          path: dist/Meld.ipa
+          path: dist/Lucid.ipa
           if-no-files-found: error
           retention-days: 4
 
@@ -318,4 +318,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           STAGING_RELEASE_TAG: ${{ inputs.staging-release-tag }}
-        run: gh release upload "$STAGING_RELEASE_TAG" dist/Meld.ipa --clobber --repo "$GITHUB_REPOSITORY"
+        run: gh release upload "$STAGING_RELEASE_TAG" dist/Lucid.ipa --clobber --repo "$GITHUB_REPOSITORY"

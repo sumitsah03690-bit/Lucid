@@ -64,22 +64,22 @@ class DesktopAnimatedArtworkCache internal constructor(
             val directory =
                 when {
                     PortableMode.directory != null -> {
-                        File(XdgUtils.getXdgDataHome(), "meld")
+                        File(XdgUtils.getXdgDataHome(), "lucid")
                     }
 
                     System.getProperty("os.name").startsWith("Windows", ignoreCase = true) -> {
                         File(
                             System.getenv("LOCALAPPDATA")?.takeIf(String::isNotBlank)?.let(::File) ?: File(home, "AppData/Local"),
-                            "Meld",
+                            "Lucid",
                         )
                     }
 
                     System.getProperty("os.name").startsWith("Mac", ignoreCase = true) -> {
-                        File(home, "Library/Application Support/Meld")
+                        File(home, "Library/Application Support/Lucid")
                     }
 
                     else -> {
-                        File(XdgUtils.getXdgDataHome(), "meld")
+                        File(XdgUtils.getXdgDataHome(), "lucid")
                     }
                 }
             DesktopAnimatedArtworkCache(File(directory, "animated_artwork_cache"), Settings.shared.animatedArtworkCacheSize * 1024L * 1024)

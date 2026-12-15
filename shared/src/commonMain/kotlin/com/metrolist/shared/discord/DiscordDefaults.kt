@@ -12,8 +12,8 @@ object DiscordDefaults {
     const val BUTTON1_LABEL = "Listen on YouTube Music"
     const val BUTTON1_URL_TEMPLATE = "{song.url}"
 
-    const val BUTTON2_LABEL = "Visit Meld"
-    const val BUTTON2_URL = "https://github.com/FrancescoGrazioso/Meld"
+    const val BUTTON2_LABEL = "Visit Lucid"
+    const val BUTTON2_URL = "https://github.com/sumitsah03690-bit/Lucid"
 
     const val STATE_TEMPLATE = "{artist.name}"
     const val DETAILS_TEMPLATE = "{song.name}"
@@ -21,7 +21,7 @@ object DiscordDefaults {
 
     const val DISCORD_OAUTH_AUTHORIZE = "https://discord.com/oauth2/authorize"
     const val DISCORD_OAUTH_TOKEN = "https://discord.com/api/v10/oauth2/token"
-    // Meld: its own scheme, see DiscordAuth.
+    // Lucid: its own scheme, see DiscordAuth.
     const val DISCORD_REDIRECT_URI = "meld-auth://discord/callback"
 
     const val DISCORD_SCOPES = "openid sdk.social_layer_presence"

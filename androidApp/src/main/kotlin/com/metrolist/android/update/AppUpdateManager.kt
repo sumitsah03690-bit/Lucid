@@ -78,7 +78,7 @@ data class GitHubRelease(
                         BLOCKED_APK_MARKERS.none { marker -> asset.name.contains(marker, ignoreCase = true) }
                 }
             val preferredNames =
-                PREFERRED_APK_NAMES + listOf("meld-android-$version.apk", "meld-android-$version-universal.apk")
+                PREFERRED_APK_NAMES + listOf("lucid-android-$version.apk", "lucid-android-$version-universal.apk")
             return preferredNames.firstNotNullOfOrNull { preferred ->
                 candidates.singleOrNull { it.name.equals(preferred, ignoreCase = true) }
             }
@@ -300,7 +300,7 @@ object AppUpdateManager {
                             .url(RELEASES_URL)
                             .header("Accept", "application/vnd.github+json")
                             .header("X-GitHub-Api-Version", "2022-11-28")
-                            .header("User-Agent", "Meld/${BuildConfig.VERSION_NAME}")
+                            .header("User-Agent", "Lucid/${BuildConfig.VERSION_NAME}")
                             .build()
                     val allReleases =
                         client.newCall(request).execute().use { response ->
@@ -368,7 +368,7 @@ object AppUpdateManager {
                 .url(NIGHTLY_RELEASE_URL)
                 .header("Accept", "application/vnd.github+json")
                 .header("X-GitHub-Api-Version", "2022-11-28")
-                .header("User-Agent", "Meld/${BuildConfig.VERSION_NAME}")
+                .header("User-Agent", "Lucid/${BuildConfig.VERSION_NAME}")
                 .build()
         return client
             .newCall(request)
@@ -405,13 +405,13 @@ object AppUpdateManager {
                 check(asset.size in 1..MAX_APK_BYTES) { "Invalid update size" }
                 val updateDir = File(context.cacheDir, "updates").apply { mkdirs() }
                 updateDir.listFiles()?.forEach(File::delete)
-                val partial = File(updateDir, "Meld-${release.version}.apk.part")
-                val output = File(updateDir, "Meld-${release.version}.apk")
+                val partial = File(updateDir, "Lucid-${release.version}.apk.part")
+                val output = File(updateDir, "Lucid-${release.version}.apk")
                 val request =
                     Request
                         .Builder()
                         .url(asset.downloadUrl)
-                        .header("User-Agent", "Meld/${BuildConfig.VERSION_NAME}")
+                        .header("User-Agent", "Lucid/${BuildConfig.VERSION_NAME}")
                         .build()
                 var downloaded = 0L
                 val call = client.newCall(request).also { activeDownload = it }
@@ -1058,8 +1058,8 @@ private const val CACHE_SOURCE = "github-releases-lucid-v1"
 private val PREFERRED_APK_NAMES =
     listOf(
         "Lucid.apk",
-        "Meld-Android-release.apk",
+        "Lucid-Android-release.apk",
         "androidApp-release.apk",
-        "nightly-Meld-Android-release.apk",
+        "nightly-Lucid-Android-release.apk",
     )
 private val BLOCKED_APK_MARKERS = listOf("debug", "unsigned", "unaligned", "test", "benchmark")

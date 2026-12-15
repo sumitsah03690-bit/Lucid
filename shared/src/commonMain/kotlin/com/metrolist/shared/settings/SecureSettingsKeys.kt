@@ -2,7 +2,7 @@ package com.metrolist.shared.settings
 
 import com.metrolist.shared.constants.DelegatedSessionDataSyncIdKey
 import com.metrolist.shared.constants.DelegatedSessionIdKey
-import com.meld.migration.LEGACY_MELD_SPOTIFY_COOKIE_KEY
+import com.sumitsah03690.lucid.migration.LEGACY_MELD_SPOTIFY_COOKIE_KEY
 import com.metrolist.shared.constants.DiscordPendingAuthSessionKey
 import com.metrolist.shared.constants.LyricsOpenRouterOAuthKey
 import com.metrolist.shared.constants.LyricsOpenRouterOAuthSessionKey

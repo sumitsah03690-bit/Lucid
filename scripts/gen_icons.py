@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Generate installer icon files (logo.png, logo.ico, logo.icns) from Meld's
+Generate installer icon files (logo.png, logo.ico, logo.icns) from Lucid's
 Default app icon.
 
 Usage:
   python3 scripts/gen_icons.py
 
-Inputs  (from assets/app-icons/meld/):
+Inputs  (from assets/app-icons/lucid/):
   desktop.png        — 1024×1024 rounded square                (Linux, Windows)
   desktop-macos.png  — the same on the 824-in-1024 macOS grid  (macOS)
 
@@ -26,7 +26,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).parent.parent
 RESOURCES = REPO_ROOT / "desktopApp" / "src" / "desktopMain" / "resources"
 
-MASTERS = REPO_ROOT / "assets" / "app-icons" / "meld"
+MASTERS = REPO_ROOT / "assets" / "app-icons" / "lucid"
 
 ICO_SIZES = [16, 32, 48, 64, 128, 256]
 

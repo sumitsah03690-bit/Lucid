@@ -5,8 +5,8 @@
 
 package com.metrolist.desktop.utils
 
-import com.meld.sendMeldReportsToSentry
-import com.meld.stopMeldReports
+import com.sumitsah03690.lucid.sendLucidReportsToSentry
+import com.sumitsah03690.lucid.stopLucidReports
 import com.metrolist.shared.BuildConfig
 import com.metrolist.shared.playback.PlaybackClientStats
 import com.metrolist.shared.settings.Settings
@@ -22,7 +22,7 @@ import io.sentry.SentryLevel
 import io.sentry.SentryOptions
 import io.sentry.protocol.SentryId
 
-internal fun desktopSentryRelease(version: String): String = "com.meld.desktop@$version"
+internal fun desktopSentryRelease(version: String): String = "com.sumitsah03690.lucid.desktop@$version"
 
 object SentryManager {
     // Even Sentry.isEnabled() loads the SDK; keep opted-out sessions independent of it.
@@ -59,7 +59,7 @@ object SentryManager {
             )
         }
         isEnabled = Sentry.isEnabled()
-        sendMeldReportsToSentry()
+        sendLucidReportsToSentry()
         Sentry.startSession()
         DesktopNativeCrashRecovery.reportPending()
     }
@@ -76,7 +76,7 @@ object SentryManager {
 
     @Synchronized
     fun shutdown() {
-        stopMeldReports()
+        stopLucidReports()
         if (!isEnabled) return
         isEnabled = false
         Sentry.endSession()
@@ -131,7 +131,7 @@ internal fun configureDesktopSentry(
         SentryOptions.Logs.BeforeSendLogCallback { log ->
             log.takeIf { it.body == PLAYBACK_CLIENT_STATS_MESSAGE || it.body.startsWith(PLAYBACK_FAILURE_LOG_PREFIX) }
         }
-    options.addInAppInclude("com.meld")
+    options.addInAppInclude("com.sumitsah03690.lucid")
     options.beforeBreadcrumb =
         SentryOptions.BeforeBreadcrumbCallback { breadcrumb, _ ->
             sanitizeBreadcrumb(breadcrumb)

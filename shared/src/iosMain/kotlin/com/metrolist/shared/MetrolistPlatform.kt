@@ -1,6 +1,6 @@
 package com.metrolist.shared
 
-import com.meld.ios.meldModule
+import com.sumitsah03690.lucid.ios.lucidModule
 import com.metrolist.shared.api.artwork.AnimatedArtworkService
 import com.metrolist.shared.api.lastfm.LastFM
 import com.metrolist.shared.auth.AuthManager
@@ -44,7 +44,7 @@ object MetrolistPlatform {
                     single { AnimatedArtworkService(GlobalYouTube.client) }
                     single { MusicPlayer(animatedArtworkService = get()) }
                 },
-                meldModule, // Meld: its Spotify integration, as on Android and the desktop.
+                lucidModule, // Lucid: its Spotify integration, as on Android and the desktop.
             )
         }
 

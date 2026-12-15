@@ -4,8 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import com.meld.branding.MeldAppIcon
-import com.meld.branding.meldAppIconChoices
+import com.sumitsah03690.lucid.branding.LucidAppIcon
+import com.sumitsah03690.lucid.branding.lucidAppIconChoices
 import com.metrolist.shared.settings.Settings
 import platform.Foundation.NSNotificationCenter
 import platform.Foundation.NSOperationQueue
@@ -15,14 +15,14 @@ import platform.UIKit.alternateIconName
 import platform.UIKit.setAlternateIconName
 import platform.UIKit.supportsAlternateIcons
 
-private val MeldAppIcon.assetName: String? get() = name.takeUnless { this == MeldAppIcon.DEFAULT }
+private val LucidAppIcon.assetName: String? get() = name.takeUnless { this == LucidAppIcon.DEFAULT }
 
 private object IosAppIconSelection {
     private var changing = false
 
     fun sync() {
         val actualName = UIApplication.sharedApplication.alternateIconName
-        MeldAppIcon.entries.firstOrNull { it.assetName == actualName }?.let {
+        LucidAppIcon.entries.firstOrNull { it.assetName == actualName }?.let {
             Settings.shared.appIcon = it.name
         }
     }
@@ -31,7 +31,7 @@ private object IosAppIconSelection {
         name: String,
         onError: () -> Unit,
     ) {
-        val icon = MeldAppIcon.entries.firstOrNull { it.name == name } ?: return
+        val icon = LucidAppIcon.entries.firstOrNull { it.name == name } ?: return
         val application = UIApplication.sharedApplication
         if (changing || !application.supportsAlternateIcons) return
         if (application.alternateIconName == icon.assetName) {
@@ -64,6 +64,6 @@ actual fun rememberIosAppIconActions(onError: () -> Unit): IosAppIconActions {
             ) { IosAppIconSelection.sync() }
         onDispose { NSNotificationCenter.defaultCenter.removeObserver(observer) }
     }
-    val choices = if (supported) meldAppIconChoices() else emptyList()
+    val choices = if (supported) lucidAppIconChoices() else emptyList()
     return IosAppIconActions(choices) { IosAppIconSelection.select(it) { latestError.value() } }
 }

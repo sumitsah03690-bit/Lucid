@@ -94,8 +94,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
-import com.meld.spotify.ui.SearchExtras
-import com.meld.spotify.ui.spotifySearchExtras
+import com.sumitsah03690.lucid.spotify.ui.SearchExtras
+import com.sumitsah03690.lucid.spotify.ui.spotifySearchExtras
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.clearing_search_history
 import com.metrolist.shared.generated.resources.explicit

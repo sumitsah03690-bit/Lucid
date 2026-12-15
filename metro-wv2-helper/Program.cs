@@ -62,7 +62,7 @@ namespace MetroWv2Helper
             _outputPath = outputPath;
             _provider = provider;
             _loginUrl = loginUrl;
-            Text = provider == "spotify" ? "Meld login for Spotify" : "Meld login for YouTube Music";
+            Text = provider == "spotify" ? "Lucid login for Spotify" : "Lucid login for YouTube Music";
             Size = new System.Drawing.Size(800, 800);
             StartPosition = FormStartPosition.CenterScreen;
 

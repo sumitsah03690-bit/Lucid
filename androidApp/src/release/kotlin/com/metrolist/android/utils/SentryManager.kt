@@ -5,8 +5,8 @@
 
 package com.metrolist.android.utils
 
-import com.meld.sendMeldReportsToSentry
-import com.meld.stopMeldReports
+import com.sumitsah03690.lucid.sendLucidReportsToSentry
+import com.sumitsah03690.lucid.stopLucidReports
 import android.app.Application
 import com.metrolist.shared.BuildConfig
 import com.metrolist.shared.playback.PlaybackClientStats
@@ -46,7 +46,7 @@ object SentryManager {
     private fun applyEnabled(enabled: Boolean) {
         if (!enabled || !isCrashReportingAvailable() || BuildConfig.SENTRY_DSN.isBlank()) {
             Sentry.close()
-            stopMeldReports()
+            stopLucidReports()
             return
         }
         if (Sentry.isEnabled()) return
@@ -72,7 +72,7 @@ object SentryManager {
                 SentryOptions.Logs.BeforeSendLogCallback { log ->
                     log.takeIf { it.body == PLAYBACK_CLIENT_STATS_MESSAGE || it.body.startsWith(PLAYBACK_FAILURE_LOG_PREFIX) }
                 }
-            options.addInAppInclude("com.meld")
+            options.addInAppInclude("com.sumitsah03690.lucid")
             options.beforeBreadcrumb =
                 SentryOptions.BeforeBreadcrumbCallback { breadcrumb, _ ->
                     sanitizeBreadcrumb(breadcrumb)
@@ -82,6 +82,6 @@ object SentryManager {
                     event.takeUnless { it.getTag("playback.recovered") == "true" }?.let(::sanitizeSentryEvent)
                 }
         }
-        sendMeldReportsToSentry()
+        sendLucidReportsToSentry()
     }
 }

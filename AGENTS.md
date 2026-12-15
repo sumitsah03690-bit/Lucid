@@ -1,32 +1,27 @@
 # Agent guide
 
-Meld is a YouTube Music client for Android, desktop and iOS with Spotify integration. It is a fork of [Metrolist](https://github.com/MetrolistGroup/Metrolist) and lives at [FrancescoGrazioso/Meld](https://github.com/FrancescoGrazioso/Meld).
+Lucid is a YouTube Music client for Android, desktop and iOS with Spotify integration. It builds on Meld and MetroList, and its standalone repository is [sumitsah03690-bit/Lucid](https://github.com/sumitsah03690-bit/Lucid).
 
-## Meld-specific rules
+## Lucid-specific rules
 
 - **Owner approval.** Nothing is committed, pushed or merged, and `appVersion` is never changed, without explicit approval from the repository owner.
-- **Ponytail.** If not found, install and use the ponytail skill from this url - https://github.com/DietrichGebert/ponytail/raw/refs/heads/main/skills/ponytail/SKILL.md - this is needed to keep work minimal and clean.
-- **Where Meld code lives.** Meld's own code goes in new files under `com.meld.*` packages inside the existing modules. Changes to upstream files stay minimal, ideally one-line hooks into `com.meld.*`, so upstream releases keep merging cleanly.
-- **Namespaces are not renamed.** The Kotlin packages and Gradle namespaces `com.metrolist.*` are kept on purpose; renaming them touches every file and makes every upstream sync expensive. Only the visible identity is Meld (`applicationId` `com.meld.app`, app name, icons, links, update feeds).
+- **Where Lucid code lives.** Lucid's own code goes in new files under `com.sumitsah03690.lucid.*` packages inside the existing modules. Changes to upstream files stay minimal, ideally one-line hooks into `com.sumitsah03690.lucid.*`, so upstream releases keep merging cleanly.
+- **Namespaces are not renamed.** The Kotlin packages and Gradle namespaces `com.metrolist.*` are kept on purpose; renaming them touches every file and makes every upstream sync expensive. Only the visible identity is Lucid (`applicationId` `com.sumitsah03690.lucid`, app name, icons, links, update feeds).
 - **Upstream interop stays.** Do not rename identifiers shared with upstream-run services: the Listen Together server, `metrolist.cc` links, the `metrolist://` scheme, the faraday player-config registry and the device-connect protocol identifiers.
 - **Attribution.** Keep credits, copyright and license notices that name Metrolist and its authors (GPL-3.0).
 
 ### Spotify GQL hash registry
 
-Meld uses Spotify's internal GraphQL API. Each operation needs a persisted-query SHA-256 hash that Spotify rotates periodically.
+Lucid uses Spotify's internal GraphQL API. Each operation needs a persisted-query SHA-256 hash that Spotify rotates periodically.
 
-- Bundled defaults and the lookup logic are in `shared/src/jvmSharedMain/kotlin/com/meld/spotify/SpotifyHashRegistry.kt`.
+- Bundled defaults and the lookup logic are in `shared/src/commonMain/kotlin/com/sumitsah03690/lucid/spotify/SpotifyHashRegistry.kt`.
 - The remote registry is served at `https://francescograzioso.github.io/Meld/spotify-gql-hashes-v2.json` and its hashes are tried before the bundled defaults when it is reachable.
 - The daily checker workflow that kept this JSON current on the old layout has not been re-created on this layout yet. Until it is, a rotated hash has to be updated by hand.
 - When you add a GQL operation, add its hash to the bundled defaults and to the remote JSON.
 
-### Private notes submodule
+### Upstream updates
 
-`notes/` is a git submodule pointing to the private repository `FrancescoGrazioso/meld-notes` (`ROADMAP_NOTES.md`, `SPOTIFY_GQL_REFERENCE.md`). It is not populated by default; `git submodule update --init` fetches it when you have access. An empty `notes/` directory is expected otherwise. Do not recreate or modify its contents.
-
-### Upstream sync
-
-Meld's commits sit on top of Metrolist's `main`. Moving to a newer Metrolist is always a rebase onto it, never a merge, so that Meld's history stays the list of its own commits. Tag the branch before starting. Do not cherry-pick upstream's fixes ahead of time: they arrive with the next rebase.
+Lucid imports compatible changes from Meld and MetroList. Keep upstream attribution and preserve external protocol identifiers when updating shared code.
 
 ## One task per PR
 
@@ -46,7 +41,7 @@ Meld's commits sit on top of Metrolist's `main`. Moving to a newer Metrolist is 
 
 ## Rejected features
 
-Meld's Spotify integration is a core feature, not a rejected one: keep it, extend it and never remove it on the grounds that upstream rejects other streaming services.
+Lucid's Spotify integration is a core feature, not a rejected one: keep it, extend it and never remove it on the grounds that upstream rejects other streaming services.
 
 Do not propose or implement these additions:
 
@@ -123,7 +118,7 @@ Use [development.md](docs/development.md) for setup and the code map. Before bui
 ## Strings and locale
 
 - Never hardcode user-facing Kotlin text. Add English to `shared/src/commonMain/composeResources/values/strings.xml` and use `stringResource(Res.string.<key>)` or `pluralStringResource(Res.plurals.<key>, ...)`.
-- **Meld's own strings go in `values/strings_meld.xml`**, never in `values/strings.xml`: that catalog and its translations are upstream's and its Weblate's, and a string added there is one more conflict at every rebase. Both files end up in the same `Res`. Translations of Meld's strings are `values-*/strings_meld.xml`, and there are six: `it`, `es`, `fr`, `zh-rCN`, `hi`, `ar`. A string added to or changed in `values/strings_meld.xml` is added or changed in those six in the same commit, with the same placeholders, the plural forms the language has (`one`/`many`/`other` for `it`, `es`, `fr`; `other` for `zh-rCN`; `one`/`other` for `hi`; all six for `ar`) and the words upstream's catalog of that language already uses. Android code must not reference a Meld string through `R.string`: the Android subset is generated from `strings.xml` alone.
+- **Lucid's own strings go in `values/strings_lucid.xml`**, never in `values/strings.xml`: that catalog and its translations are upstream's and its Weblate's, and a string added there is one more conflict at every rebase. Both files end up in the same `Res`. Translations of Lucid's strings are `values-*/strings_lucid.xml`, and there are six: `it`, `es`, `fr`, `zh-rCN`, `hi`, `ar`. A string added to or changed in `values/strings_lucid.xml` is added or changed in those six in the same commit, with the same placeholders, the plural forms the language has (`one`/`many`/`other` for `it`, `es`, `fr`; `other` for `zh-rCN`; `one`/`other` for `hi`; all six for `ar`) and the words upstream's catalog of that language already uses. Android code must not reference a Lucid string through `R.string`: the Android subset is generated from `strings.xml` alone.
 - Desktop uses `com.metrolist.shared.generated.resources.Res`; Android generates its referenced subset. Do not create platform-local catalogs.
 - Add English only to `values/strings.xml`, including KMP-only keys. The shared XML catalogs are the single source of truth; translators maintain `values-*/strings.xml` only through Weblate as described in [strings.md](docs/strings.md). Missing UI translations fall back to the base English resources at runtime. Do not add translation side tables or copy English into locale catalogs. Never add, remove or rename keys in `values-*/strings.xml`, even to delete a key you removed from the base catalog; Weblate syncs locale catalogs and manual edits break its merges.
 - Derive locale defaults and fallbacks from system locale, settings or resources. Never silently fall back to English or hardcode language or country defaults. Derive bundled languages from `composeResources/values*/`, never a hardcoded list.

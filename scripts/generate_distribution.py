@@ -12,16 +12,16 @@ import shutil
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-REPOSITORY = "FrancescoGrazioso/Meld"
+REPOSITORY = "sumitsah03690-bit/Lucid"
 
 
 def release_assets(version):
     return {
-        "WINDOWS": f"meld-installer-windows-x64-{version}.exe",
-        "MACOS_ARM64": f"meld-desktop-macos-arm64-{version}.dmg",
-        "MACOS_X64": f"meld-desktop-macos-x64-{version}.dmg",
-        "LINUX_X64": f"meld-desktop-linux-x64-{version}.AppImage",
-        "LINUX_ARM64": f"meld-desktop-linux-arm64-{version}.AppImage",
+        "WINDOWS": f"lucid-installer-windows-x64-{version}.exe",
+        "MACOS_ARM64": f"lucid-desktop-macos-arm64-{version}.dmg",
+        "MACOS_X64": f"lucid-desktop-macos-x64-{version}.dmg",
+        "LINUX_X64": f"lucid-desktop-linux-x64-{version}.AppImage",
+        "LINUX_ARM64": f"lucid-desktop-linux-arm64-{version}.AppImage",
     }
 
 
@@ -89,13 +89,13 @@ def generate(assets_dir, metadata, output):
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as temporary:
         stage = Path(temporary) / "distribution"
-        winget = stage / "winget/manifests/f/FrancescoGrazioso/Meld" / version
+        winget = stage / "winget/manifests/s/SumitSah/Lucid" / version
         winget.mkdir(parents=True)
         for source in sorted((ROOT / "packaging/winget").glob("*.yaml.in")):
             (winget / source.name.removesuffix(".in")).write_text(render(source, substitutions))
-        cask = stage / "homebrew/Casks/meld-music.rb"
+        cask = stage / "homebrew/Casks/lucid-music.rb"
         cask.parent.mkdir(parents=True)
-        cask.write_text(render(ROOT / "packaging/homebrew/meld-music.rb.in", substitutions))
+        cask.write_text(render(ROOT / "packaging/homebrew/lucid-music.rb.in", substitutions))
         release = {
             "version": version, "releaseUrl": metadata["url"], "date": date,
             "linux": {system: assets[key] for system, key in (

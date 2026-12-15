@@ -1,6 +1,6 @@
 /build/
 /src/
 /pkg/
-/meld-music/
-/meld-kmp/
+/lucid-music/
+/lucid-kmp/
 /*.pkg.tar.zst

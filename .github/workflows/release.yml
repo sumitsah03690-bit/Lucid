@@ -195,25 +195,21 @@ jobs:
           set -euo pipefail
           cd release-assets
           packages=(
-            Meld.apk
-            Meld.ipa
-            Meld-Desktop-Windows.zip
-            Meld-Desktop-Windows-arm64.zip
-            "meld-installer-windows-x64-$APP_VERSION.exe"
-            "meld-desktop-macos-arm64-$APP_VERSION.dmg"
-            "meld-desktop-macos-x64-$APP_VERSION.dmg"
-            "meld-desktop-linux-arm64-$APP_VERSION.AppImage"
-            "meld-desktop-linux-x64-$APP_VERSION.AppImage"
+            Lucid.apk
+            Lucid.ipa
+            Lucid-Desktop-Windows.zip
+            Lucid-Desktop-Windows-arm64.zip
+            "lucid-installer-windows-x64-$APP_VERSION.exe"
+            "lucid-desktop-macos-arm64-$APP_VERSION.dmg"
+            "lucid-desktop-macos-x64-$APP_VERSION.dmg"
+            "lucid-desktop-linux-arm64-$APP_VERSION.AppImage"
+            "lucid-desktop-linux-x64-$APP_VERSION.AppImage"
           )
           for required in "${packages[@]}"; do
             test -s "$required" || { echo "Missing release asset: $required" >&2; exit 1; }
           done
-          mv Meld.apk Lucid.apk
-          mv Meld.ipa Lucid.ipa
-          python3 ../scripts/generate_altstore_source.py "$GITHUB_REPOSITORY" "$APP_VERSION" Lucid.ipa metrolist-altstore.json
-          packages[0]=Lucid.apk
-          packages[1]=Lucid.ipa
-          sha256sum -- "${packages[@]}" metrolist-altstore.json > SHA256SUMS
+          python3 ../scripts/generate_altstore_source.py "$GITHUB_REPOSITORY" "$APP_VERSION" Lucid.ipa lucid-altstore.json
+          sha256sum -- "${packages[@]}" lucid-altstore.json > SHA256SUMS
           {
             echo "## Release assets"
             echo
