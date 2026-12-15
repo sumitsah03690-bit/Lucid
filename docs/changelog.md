@@ -1,8 +1,9 @@
----v1.0.0
-# Lucid 1.0.0
+---v1.0.1
+# Lucid 1.0.1
 
-- Lucid has its own branding, Android app ID, iOS bundle ID and release feeds.
+- Lucid has its own code and package naming, heart play icon, mobile app IDs and release feeds.
 - Built on Meld, with MetroList 14.1.0 changes including Wrapped, desktop portable mode and iOS music video support.
+- Last.fm scrobbling requires an app build with Last.fm credentials.
 - Use the installation guides to choose a package and verify its checksum. The iOS IPA requires signing before installation.
 
 ---v14.1.0

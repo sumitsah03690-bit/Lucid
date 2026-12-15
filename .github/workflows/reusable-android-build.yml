@@ -140,9 +140,9 @@ jobs:
           if [[ "$UPLOAD_SENTRY" == "true" ]]; then
             test -n "$SENTRY_AUTH_TOKEN" || { echo "SENTRY_AUTH_TOKEN is required when Sentry upload is enabled" >&2; exit 1; }
           fi
-          if [[ "$BUILD_VARIANT" != "debug" ]]; then
-            test -n "$LASTFM_API_KEY" || { echo "LASTFM_API_KEY is required for release builds" >&2; exit 1; }
-            test -n "$LASTFM_SECRET" || { echo "LASTFM_SECRET is required for release builds" >&2; exit 1; }
+          if [[ -n "$LASTFM_API_KEY" && -z "$LASTFM_SECRET" || -z "$LASTFM_API_KEY" && -n "$LASTFM_SECRET" ]]; then
+            echo "Configure both Last.fm secrets or omit both to build without scrobbling." >&2
+            exit 1
           fi
 
           echo "version=$version" >> "$GITHUB_OUTPUT"

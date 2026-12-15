@@ -246,8 +246,10 @@ jobs:
       - name: Validate tester release credentials
         if: inputs.staging-release-tag != ''
         run: |
-          test -n "$LASTFM_API_KEY" || { echo "LASTFM_API_KEY is required for tester releases" >&2; exit 1; }
-          test -n "$LASTFM_SECRET" || { echo "LASTFM_SECRET is required for tester releases" >&2; exit 1; }
+          if [[ -n "$LASTFM_API_KEY" && -z "$LASTFM_SECRET" || -z "$LASTFM_API_KEY" && -n "$LASTFM_SECRET" ]]; then
+            echo "Configure both Last.fm secrets or omit both to build without scrobbling." >&2
+            exit 1
+          fi
 
       # Lucid: a Gradle property in the checkout, so that the Gradle run Xcode starts reads it as this one does.
       - name: Link the Kotlin framework without optimizations
