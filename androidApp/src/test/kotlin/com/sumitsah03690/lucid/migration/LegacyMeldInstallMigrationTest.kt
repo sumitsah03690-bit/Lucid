@@ -3,8 +3,8 @@ package com.sumitsah03690.lucid.migration
 import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.driver.AndroidSQLiteDriver
 import androidx.sqlite.execSQL
-import com.sumitsah03690.lucid.db.MeldDatabase
-import com.sumitsah03690.lucid.db.buildMeldDatabase
+import com.sumitsah03690.lucid.db.LucidDatabase
+import com.sumitsah03690.lucid.db.buildLucidDatabase
 import com.metrolist.android.onboarding.LegacyInstallMigration
 import com.metrolist.shared.db.DATABASE_VERSION
 import com.metrolist.shared.settings.Settings
@@ -54,8 +54,8 @@ class LegacyMeldInstallMigrationTest {
         runBlocking {
             val context = RuntimeEnvironment.getApplication()
             Settings.replaceSharedForTest(Settings(MapSettings()))
-            val meld = buildMeldDatabase(context)
-            startKoin { modules(module { single<MeldDatabase> { meld } }) }
+            val meld = buildLucidDatabase(context)
+            startKoin { modules(module { single<LucidDatabase> { meld } }) }
             val songDatabase = context.getDatabasePath("song.db")
             try {
                 songDatabase.parentFile?.mkdirs()

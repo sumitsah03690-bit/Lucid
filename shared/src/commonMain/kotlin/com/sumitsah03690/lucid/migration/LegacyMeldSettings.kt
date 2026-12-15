@@ -1,8 +1,8 @@
 package com.sumitsah03690.lucid.migration
 
 import com.sumitsah03690.lucid.spotify.SpotifySessionOwner
-import com.metrolist.shared.constants.MeldSpotifyLikesPushKey
-import com.metrolist.shared.constants.MeldSpotifyOnHomeKey
+import com.metrolist.shared.constants.LucidSpotifyLikesPushKey
+import com.metrolist.shared.constants.LucidSpotifyOnHomeKey
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.removeExisting
 import com.russhwolf.settings.Settings as KmpSettings
@@ -21,10 +21,10 @@ const val LEGACY_MELD_SPOTIFY_COOKIE_KEY = "spotifySpDc"
  */
 private val legacyToggles =
     mapOf(
-        "useSpotifyHome" to MeldSpotifyOnHomeKey,
+        "useSpotifyHome" to LucidSpotifyOnHomeKey,
         "spotifyHomeOnly" to "meldHomeSpotifyOnly",
         "useSpotifySearch" to "meldSearchSpotify",
-        "spotifySyncLikes" to MeldSpotifyLikesPushKey,
+        "spotifySyncLikes" to LucidSpotifyLikesPushKey,
     )
 
 private val droppedKeys =

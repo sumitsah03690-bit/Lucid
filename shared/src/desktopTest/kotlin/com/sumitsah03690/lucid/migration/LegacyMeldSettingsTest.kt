@@ -5,7 +5,7 @@ import com.sumitsah03690.lucid.spotify.SpotifyBackend
 import com.sumitsah03690.lucid.spotify.SpotifyConnectionState.Disconnected
 import com.sumitsah03690.lucid.spotify.SpotifyConnectionState.Expired
 import com.sumitsah03690.lucid.spotify.TESTER
-import com.metrolist.shared.constants.MeldSpotifyLikesPullKey
+import com.metrolist.shared.constants.LucidSpotifyLikesPullKey
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.secureSettingsKeys
 import com.russhwolf.settings.MapSettings
@@ -68,7 +68,7 @@ class LegacyMeldSettingsTest {
             val settings = Settings(stored)
 
             assertFalse(settings.meldSpotifyLikesPull)
-            assertFalse(stored.hasKey(MeldSpotifyLikesPullKey))
+            assertFalse(stored.hasKey(LucidSpotifyLikesPullKey))
             assertEquals(syncLikes, settings.meldSpotifyLikesPush)
         }
     }

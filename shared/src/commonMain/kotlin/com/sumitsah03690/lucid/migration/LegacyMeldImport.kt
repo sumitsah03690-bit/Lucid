@@ -3,7 +3,7 @@ package com.sumitsah03690.lucid.migration
 import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.SQLiteStatement
 import androidx.sqlite.execSQL
-import com.sumitsah03690.lucid.db.MeldDatabase
+import com.sumitsah03690.lucid.db.LucidDatabase
 import com.sumitsah03690.lucid.db.QobuzMatchEntity
 import com.sumitsah03690.lucid.db.SpotifyMatchEntity
 import com.sumitsah03690.lucid.spotify.match.MatchConfidence
@@ -50,7 +50,7 @@ data class LegacyMeldImport(
  */
 suspend fun importLegacyMeldDatabase(
     legacy: SQLiteConnection,
-    meld: MeldDatabase,
+    meld: LucidDatabase,
     log: (String) -> Unit = {},
 ): LegacyMeldImport? {
     // Only the old app had this table in song.db, and its column was renamed when the table moved to meld.db.

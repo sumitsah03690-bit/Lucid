@@ -2,9 +2,9 @@ package com.sumitsah03690.lucid.migration
 
 import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.execSQL
-import com.sumitsah03690.lucid.db.MeldDatabase
+import com.sumitsah03690.lucid.db.LucidDatabase
 import com.sumitsah03690.lucid.db.QobuzMatchEntity
-import com.sumitsah03690.lucid.db.getMeldDatabaseBuilder
+import com.sumitsah03690.lucid.db.getLucidDatabaseBuilder
 import com.sumitsah03690.lucid.spotify.match.MatchConfidence
 import com.metrolist.shared.backup.copyLegacyBackupTables
 import com.metrolist.shared.db.JdbcSQLiteDriver
@@ -38,8 +38,8 @@ class LegacyMeldImportTest {
             }
         }
 
-    private suspend fun <T> File.meld(block: suspend (MeldDatabase) -> T): T {
-        val database = getMeldDatabaseBuilder(resolve("meld.db")).build()
+    private suspend fun <T> File.meld(block: suspend (LucidDatabase) -> T): T {
+        val database = getLucidDatabaseBuilder(resolve("meld.db")).build()
         try {
             return block(database)
         } finally {
@@ -54,7 +54,7 @@ class LegacyMeldImportTest {
     ): File =
         resolve(name).also { file ->
             file.sql { db ->
-                val statements = checkNotNull(LegacyMeldImportTest::class.java.getResource("/meld/legacy/$schema.sql")).readText().lines()
+                val statements = checkNotNull(LegacyMeldImportTest::class.java.getResource("/lucid/legacy/$schema.sql")).readText().lines()
                 statements.filter(String::isNotBlank).forEach(db::execSQL)
                 db.insert("song", "id" to "s1", "title" to "First", "liked" to 1, "isLocal" to 0)
                 db.insert("song", "id" to "s2", "title" to "Second", "localPath" to "content://media/2", "isrc" to "QZAAA0000001")
