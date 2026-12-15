@@ -9,11 +9,16 @@ Lucid puts your saved albums, followed artists, liked tracks and Spotify playlis
 
 ## Downloads
 
-Open [GitHub Releases](https://github.com/sumitsah03690-bit/Lucid/releases) and choose your package under **Assets** when a release is available. Each release includes a checksum file. Follow the guide for your platform to verify the download and install it.
+**Android preview 1.0.2 is the only public build.** [Release notes](https://github.com/sumitsah03690-bit/Lucid/releases/tag/android-preview-v1.0.2) · [SHA256SUMS](https://github.com/sumitsah03690-bit/Lucid/releases/download/android-preview-v1.0.2/SHA256SUMS)
+
+> [!WARNING]
+> This preview can send listening activity to YouTube Music and sync likes to Spotify when accounts are connected. It also supports manual crash log uploads. If you need read-only access, wait for a reviewed update. Keep Play Protect enabled.
+
+Check [GitHub Releases](https://github.com/sumitsah03690-bit/Lucid/releases) for updates. The other platforms below are build targets with installation guides. Their downloads are pending.
 
 | Platform | Package | Guide |
 | --- | --- | --- |
-| Android | Universal APK | [Install on Android](docs/install/android.md) |
+| Android | [Download Lucid.apk](https://github.com/sumitsah03690-bit/Lucid/releases/download/android-preview-v1.0.2/Lucid.apk) | [Install on Android](docs/install/android.md) |
 | iPhone and iPad | IPA for signing and sideloading | [Install on iOS](docs/install/ios.md) |
 | Windows x64 | Installer or portable ZIP | [Install on Windows](docs/install/windows.md) |
 | Windows ARM64 | Portable ZIP | [Install on Windows](docs/install/windows.md) |
