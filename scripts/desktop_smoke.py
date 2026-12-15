@@ -18,7 +18,8 @@ import zipfile
 
 STARTUP_SECONDS = 45
 # Main.kt's runBoundedShutdown halts after two seconds; allow time for the JVM and launcher to exit.
-SHUTDOWN_SECONDS = 10
+# The macOS JVM writes its first shared class archive after application shutdown, slower under Rosetta.
+SHUTDOWN_SECONDS = 45 if sys.platform == "darwin" else 10
 RECORD = re.compile(r"^\[[^\n\]]+\] \[([A-Z]{4})\] \[([^\n\]]+)\] ", re.MULTILINE)
 FATAL = re.compile(
     r"\b(?:fatal|crash(?:ed)?|uncaught(?:exception)?|UnsatisfiedLinkError|"
