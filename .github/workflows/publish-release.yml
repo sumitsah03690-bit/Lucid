@@ -1,0 +1,62 @@
+name: Publish a verified release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish
+        required: true
+        type: string
+      build-run:
+        description: Release workflow run ID for the tag
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: publish-release-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: ${{ inputs.tag }}
+      BUILD_RUN: ${{ inputs.build-run }}
+    steps:
+      - name: Check out release verification
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Verify the release workflow run
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ && "$BUILD_RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BUILD_RUN" |
+            jq -e --arg tag "$RELEASE_TAG" --arg repo "$GITHUB_REPOSITORY" '
+              .head_branch == $tag and .path == ".github/workflows/release.yml" and
+              .event == "push" and .head_repository.full_name == $repo
+            ' >/dev/null
+          gh run watch "$BUILD_RUN" --repo "$GITHUB_REPOSITORY" --interval 30 --exit-status
+
+      - name: Verify and publish the package set
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$(mktemp -d "$RUNNER_TEMP/release.XXXXXX")"
+          gh api "repos/$GITHUB_REPOSITORY/releases" |
+            jq -e --arg tag "$RELEASE_TAG" 'map(select(.tag_name == $tag)) | first' > "$stage/release.json"
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --dir "$stage" --pattern SHA256SUMS --pattern Lucid.apk
+          python3 scripts/verify_release.py "$stage" "${RELEASE_TAG#v}"
+          if jq -e '.draft' "$stage/release.json" >/dev/null; then
+            gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+          fi
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json url,isDraft \
+            --jq 'select(.isDraft == false) | .url' | tee -a "$GITHUB_STEP_SUMMARY"
