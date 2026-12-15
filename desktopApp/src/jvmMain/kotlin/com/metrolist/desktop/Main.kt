@@ -802,7 +802,7 @@ private suspend fun startupRuntimeAvailable(): Boolean {
         System.err.println(message)
         error.printStackTrace(System.err)
         withTimeoutOrNull(3_000L) { startup.windowShown.await() }
-        showStartupErrorDialog(message, "Meld startup error")
+        showStartupErrorDialog(message, "Lucid startup error")
         false
     } finally {
         probe?.let { val _ = runCatching { Files.deleteIfExists(it) } }
@@ -1451,7 +1451,7 @@ private fun runDesktopApp(args: Array<String>) {
             }
         }
 
-        val appTitle = if (BuildConfig.DEBUG) "Meld Debug" else "Meld"
+        val appTitle = if (BuildConfig.DEBUG) "Lucid Debug" else "Lucid"
         val windowTitle =
             if (backendReady) {
                 PlayerState.currentTrack?.takeIf { it.title.isNotBlank() }?.let { track ->

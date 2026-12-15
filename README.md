@@ -1,33 +1,74 @@
-# Lucid
+<div align="center">
+  <img src="fastlane/metadata/android/en-US/images/icon.png" width="144" alt="Lucid heart and play icon">
+  <h1>Lucid</h1>
+  <p>Your Spotify library with playback from YouTube Music.</p>
+  <p><a href="https://github.com/sumitsah03690-bit/Lucid/releases">Downloads</a> · <a href="docs/install/README.md">Installation</a> · <a href="#build-from-source">Build from source</a> · <a href="https://github.com/sumitsah03690-bit/Lucid/issues">Report a bug</a></p>
+</div>
 
-![Lucid icon](fastlane/metadata/android/en-US/images/icon.png)
-
-Lucid is a YouTube Music client with Spotify library integration and local playback. Sign in under **Integrations → Spotify** to bring your saved albums, tracks and playlists into Lucid. Lucid searches YouTube Music for the matching audio.
+Lucid puts your saved albums, followed artists, liked tracks and Spotify playlists next to your YouTube Music library. It matches Spotify tracks to YouTube Music for audio. A free Spotify account works for library access.
 
 ## Downloads
 
-Open [Lucid Releases](https://github.com/sumitsah03690-bit/Lucid/releases) and expand **Assets** to find the build for your platform. See the [installation guides](docs/install/README.md) for compatibility, package checksums and iOS signing.
+Open [GitHub Releases](https://github.com/sumitsah03690-bit/Lucid/releases) and choose your package under **Assets** when a release is available. Each release includes a checksum file. Follow the guide for your platform to verify the download and install it.
+
+| Platform | Package | Guide |
+| --- | --- | --- |
+| Android | Universal APK | [Install on Android](docs/install/android.md) |
+| iPhone and iPad | IPA for signing and sideloading | [Install on iOS](docs/install/ios.md) |
+| Windows x64 | Installer or portable ZIP | [Install on Windows](docs/install/windows.md) |
+| Windows ARM64 | Portable ZIP | [Install on Windows](docs/install/windows.md) |
+| macOS | DMG for Apple silicon or Intel | [Install on macOS](docs/install/macos.md) |
+| Linux | AppImage for x64 or ARM64 | [Install on Linux](docs/install/linux.md) |
+
+The IPA needs device signing before it can open. Desktop packages can display OS warnings because they use the inherited unsigned packaging process. Use the checksum and the platform guide before installing.
 
 ## Features
 
-- Spotify library, playlists and personalized rows
-- YouTube Music streaming, offline playback and synced lyrics
-- Listen Together rooms, Wrapped recaps and local audio
-- Android and iOS playback controls, with desktop builds for Windows, macOS and Linux
+### Library and discovery
 
-Feature availability varies by platform.
+- Browse Spotify playlists and folders, saved albums, liked tracks and followed artists.
+- Create, reorder and edit Spotify playlists from the library. Those changes sync to your Spotify account.
+- Browse Spotify recommendations on Home or switch to the Spotify-only view. Lucid can also build recommendations from listening history stored on your device.
+- Search across services and pin favorite playlists, albums or artists for quick access.
+
+### Playback
+
+- Spotify tracks are matched to YouTube Music by title, artist, album and duration. Choose a different video from the track menu to correct a match.
+- Shuffle large playlists, start a radio queue or resume a previous queue after reopening.
+- Follow synced lyrics, download music for offline listening, cast to supported devices or start a Listen Together room.
+- Browse local music on Android and desktop. You can add local tracks to the queue alongside streamed music.
+- Explore your listening history in Wrapped. Android Auto, local files and certain download features vary by platform.
+
+## Set up Spotify
+
+1. Open the profile menu and go to **Integrations → Spotify**.
+2. Sign in on Spotify's sign-in page. Your saved music appears in **Library** and recommendations appear in **Home**.
+3. Use the Spotify filter in Library to see your Spotify collection. Open the integration settings to configure the Home feed and like synchronization.
+
+Lucid stores your sign-in session locally. Backups omit session credentials, so sign in again after restoring a backup. YouTube Music sign-in is separate.
+
+## Troubleshooting
+
+| Situation | What to check |
+| --- | --- |
+| Spotify playlists are missing | Select the Spotify filter in Library and check whether the session has expired under Integrations. |
+| A cover or live recording plays | Open the track menu and choose **Choose the YouTube version**. Your choice is saved for next time. |
+| Playback stops when Android locks | Check Android's battery settings for Lucid and the playback guidance in the [Android guide](docs/install/android.md). |
+| A build fails to open | Verify its checksum, confirm the OS version and architecture, then follow the platform guide. Include the asset filename and error in a [bug report](https://github.com/sumitsah03690-bit/Lucid/issues). |
+| Moving from Meld on mobile | Export a backup in Meld, restore it in Lucid and sign in again. The apps have separate installation identities. |
 
 ## Build from source
 
-Use JDK 25 and follow the [development guide](docs/development.md) to install the SDK for your target. Use a Git checkout with the two public submodules.
+Lucid is a Kotlin Multiplatform project. Install JDK 25 and the SDK for your platform, then run the commands for the target you want to build.
 
 ```sh
-git submodule update --init --recursive metroproto opusDecoder/src/main/jni/libopus
+git clone --recurse-submodules https://github.com/sumitsah03690-bit/Lucid.git
+cd Lucid
 ./gradlew :androidApp:assembleDebug
 ./gradlew :desktopApp:createDistributable
 ```
 
-Build the iOS target in Xcode following the [iOS instructions](docs/development.md#ios). See the [contributor guide](docs/README.md) for project structure and checks.
+Build iOS with Xcode on macOS. See the [development guide](docs/development.md) for setup and [release documentation](docs/releasing.md) for packaging and signing. The code retains the upstream Kotlin package names to simplify updating from Meld and MetroList.
 
 ## Credits
 
